@@ -13,6 +13,9 @@
 - **新内容提示**：对方写了新回忆或新信，首页和底栏会提示
 - **装到手机桌面**：有自己的图标，全屏打开；没有网络时也能看这台设备上的内容
 - **自动填日期**：选照片后，按拍摄日期填好
+- **最近删除**：删掉的回忆、信和照片保留 30 天，两个人都能恢复
+- **省空间**：照片上传前缩到适合手机和冲印的大小；设置里能看用了多少空间，清理没用的文件
+- **备份提醒**：每个月提醒存一份包含照片的备份
 - **背景音乐**：贴上 Spotify 歌曲或歌单链接
 - **云同步**：两台手机共用同一份内容；照片存在私有存储桶，只有两位成员能读
 
@@ -29,10 +32,11 @@
 ### 2. 创建 Supabase 项目和数据表
 
 1. 在 [Supabase Dashboard](https://supabase.com/dashboard) 新建一个免费项目，区域选离你们近的。
-2. 打开 **SQL Editor**，依次把下面三个文件的全部内容各运行一次：
+2. 打开 **SQL Editor**，依次把下面四个文件的全部内容各运行一次：
    1. [`supabase/schema.sql`](supabase/schema.sql)：空间、成员、内容表和私有照片桶
    2. [`supabase/email-entry.sql`](supabase/email-entry.sql)：邮箱入口名单
    3. [`supabase/letter-authorship.sql`](supabase/letter-authorship.sql)：书信署名
+   4. [`supabase/media-cleanup.sql`](supabase/media-cleanup.sql)：允许清理没用的照片文件
 3. 在 **Settings → API Keys** 记下 **Project URL** 和 **publishable key**（`sb_publishable_` 开头，或旧版 anon key）。**不要**用 secret / service_role key。
 
 ### 3. 部署邮箱入口函数
@@ -132,7 +136,7 @@ npm start
 
 ## 限制
 
-- Supabase 免费版有存储和流量上限，单个照片 / 视频不超过 50 MB。
+- Supabase 免费版有存储和流量上限，单个照片 / 视频不超过 50 MB，也没有自动备份，请按提醒定期导出。网站不保存照片原图，原图请留在手机相册。
 - 免费项目约一周没人用会被自动暂停，网站会显示 Failed to fetch。仓库里的 `Keep Supabase awake` 工作流每周一、周四自动访问一次，防止暂停；它直接读取 `index.html` 里的项目地址，Fork 后不用另外配置。若已被暂停，到 Supabase 后台点恢复即可。
 - 每台设备的本机副本按网址分开保存；换网址后需要重新登录，从云端载入内容。iPhone 上装到桌面的版本和 Safari 也是分开的，第一次打开要再登录一次。
 - 新内容提示要打开网站才看得到，不是手机推送。

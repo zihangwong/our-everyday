@@ -271,6 +271,14 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:190;op
 @keyframes hmSpark{from{transform:translate(-50%,-50%) scale(.5);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1);opacity:0}}
 @media(max-width:760px){.hero-scene .heart-merge{flex-wrap:wrap}.hm-past{flex-basis:100%;justify-content:flex-start;max-width:none;margin-top:-4px}.hm-past-heart svg{width:24px;height:23px}.hm-past-heart.is-year svg{width:34px;height:32px}}
 @media(prefers-reduced-motion:reduce){.hm-stage svg,.hm-past-heart svg{transition:none}}
+/* Recently deleted, space and backups. */
+.toast button{margin-left:14px;min-height:36px;padding:0 10px;color:#F3D9DF;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.trash-list{list-style:none;margin:0 0 20px;padding:0}.trash-item{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.trash-cover{display:grid;place-items:center;width:60px;height:60px;border-radius:6px;overflow:hidden;background:var(--bg-soft);color:var(--btn)}.trash-cover img{width:100%;height:100%;object-fit:cover}.trash-cover svg{width:24px;height:24px}
+.trash-text{min-width:0}.trash-text strong{display:block;font-size:16px;font-weight:500;overflow-wrap:anywhere}.trash-text small{font-size:13px;color:var(--ink-soft)}.trash-actions{display:flex;align-items:center;gap:6px}.trash-actions .btn{min-height:44px}.trash-actions .text-action{min-height:44px;padding:0 8px;font-size:14px;color:#A02F40}.trash-empty{padding:20px 0;color:var(--ink-soft);font-size:15px}
+@media(max-width:600px){.trash-item{grid-template-columns:60px minmax(0,1fr)}.trash-actions{grid-column:2}}
+.space-bar{display:block;width:100%;height:10px;margin:4px 0 16px;appearance:none;border:0;border-radius:999px;overflow:hidden;background:var(--line)}.space-bar::-webkit-progress-bar{background:var(--line)}.space-bar::-webkit-progress-value{background:var(--btn)}.space-bar::-moz-progress-bar{background:var(--btn)}
+.space-status-text{margin:12px 0 0;font-size:14px;color:var(--ink-soft)}.space-status-text:empty{display:none}
+.backup-note{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin:0 0 32px;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}.backup-note[hidden]{display:none}.backup-note strong{font-size:16px;font-weight:500}.backup-note p{margin:4px 0 0;font-size:14px;color:var(--ink-soft)}.backup-actions{display:flex;gap:10px;flex-wrap:wrap}.backup-actions .btn{min-height:44px}
 /* News from the other person. */
 .home-news{display:grid;gap:10px;margin:24px 0 0}.home-news[hidden]{display:none}
 .news-line{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:14px 18px;text-align:left;border:1px solid var(--btn);border-radius:12px;background:var(--paper);font-size:16px}.news-line>svg{width:22px;height:22px;flex-shrink:0;color:var(--btn)}.news-line span{flex:1;min-width:0;overflow-wrap:anywhere}.news-line b{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;font-size:14px;font-weight:500;color:var(--btn)}.news-line b svg{width:15px;height:15px}
@@ -356,6 +364,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:190;op
       <div class="stat"><span class="num" id="stMessages">0</span><span class="lab">封书信</span></div>
     </div></div>
     <div class="welcome-note" id="welcomeNote" hidden><div><strong>你好，欢迎翻开我们的故事。</strong><p>先写一段回忆。已有记录，可以到设置中导入备份。</p></div><button class="btn btn-ghost btn-sm" id="connectCloud">数据与备份</button><button class="icon-btn" id="dismissWelcome" aria-label="收起新手提示">×</button></div>
+    <div class="backup-note" id="backupNote" hidden><div><strong>这个月还没备份</strong><p>云端没有自动备份。存一份到手机或电脑，回忆就多一层保护。</p></div><div class="backup-actions"><button type="button" class="btn btn-primary btn-sm" id="backupNow">现在备份</button><button type="button" class="btn btn-ghost btn-sm" id="backupLater">过几天再说</button></div></div>
     <div class="upcoming" id="upcomingDate" hidden></div>
     <div class="chapter-head"><div><h2>最近的几页</h2><p>有些日子，想再过一遍。</p></div><a class="text-link" href="#dates">翻看回忆簿 <span aria-hidden="true">↗</span></a></div>
     <div class="home-recent" id="homeRecent"></div>
@@ -626,6 +635,11 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:190;op
   </form></div>
 </div>
 
+<!-- ===== Modal：最近删除 ===== -->
+<div class="modal" id="trashModal" role="dialog" aria-modal="true" aria-labelledby="trashHeading">
+  <div class="modal-box"><h3 id="trashHeading">最近删除</h3><ul class="trash-list" id="trashList"></ul><div class="modal-foot"><button type="button" class="btn btn-ghost" id="trashClose">关闭</button></div></div>
+</div>
+
 <!-- ===== Modal：两个人都改了同一处 ===== -->
 <div class="modal" id="conflictModal" role="dialog" aria-modal="true" aria-labelledby="conflictHeading">
   <div class="modal-box">
@@ -693,14 +707,17 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:190;op
       <button type="button" class="btn btn-ghost" id="optimizePreviews">优化旧照片加载</button><p class="preview-maintenance-status" id="previewMaintenanceStatus" role="status">生成私有轻量预览，原图与视频会完整保留。</p>
     </div></details>
 
-    <div class="set-group">
-      <h4>数据</h4>
+    <div class="set-group"><h4>最近删除</h4><div class="tip">删掉的回忆、信和照片会留 30 天，你们两个都能恢复。现在：<span id="trashCount">空的</span></div><button type="button" class="btn btn-ghost" id="openTrash">打开最近删除</button></div>
+    <div class="set-group" id="spaceGroup" hidden><h4>空间</h4><p class="tip" id="spaceUsed"></p><progress class="space-bar" id="spaceBar" max="1" value="0" aria-label="已用空间"></progress><div class="set-actions"><button type="button" class="btn btn-ghost" id="spaceShrink" hidden></button><button type="button" class="btn btn-ghost" id="spaceClean" hidden></button></div><p class="space-status-text" id="spaceStatus" role="status"></p></div>
+    <div class="set-group" id="backupGroup">
+      <h4>数据与备份</h4><p class="tip" id="backupLast"></p>
       <div class="tip">文字与媒体先保存在这台设备。连接Supabase后，通过各自账号在两人私密空间同步。导出备份会包含照片、视频与caption；请妥善保管。</div>
       <div class="set-actions">
         <button class="btn btn-ghost" id="btnExport">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
           导出备份
         </button>
+        <button type="button" class="btn btn-primary" id="backupSave" hidden>点这里存到手机</button>
         <button class="btn btn-ghost" id="btnImport">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21V9m0 0l-4 4m4-4l4 4M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2"/></svg>
           导入备份
@@ -708,6 +725,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:190;op
         <button class="btn btn-ghost" id="btnClearSample">清空示例数据</button>
         <button class="btn btn-ghost" id="btnWipeAll" style="color:#B03A54;border-color:#EFAFBE">清空本机内容</button>
       </div>
+      <p class="space-status-text" id="backupStatus" role="status"></p>
       <input type="file" id="importInput" class="file-in" accept="application/json,.json">
     </div>
     <div class="modal-foot">
@@ -1197,6 +1215,7 @@ function normalizeState(data){
   data.config.sync = Object.assign({}, DEFAULT_STATE.config.sync, data.config.sync || {});
   if(!Array.isArray(data.messages)) data.messages = [];
   if(!Array.isArray(data.proposals)) data.proposals = [];
+  data.trash = (Array.isArray(data.trash) ? data.trash : []).filter(function(t){ return t && typeof t.id === "string" && typeof t.at === "string" && t.item && t.item.id === t.id; });
   if(!data.meta) data.meta = { updatedAt: "" };
   data.dates.forEach(function(d){
     if(!d || typeof d.id !== "string" || typeof d.date !== "string" || typeof d.title !== "string") throw new Error("约会记录格式不正确");
@@ -1405,17 +1424,25 @@ function initPlaces(){
 function allPhotos(){
   return allMedia().filter(function(m){return m.kind==='image';});
 }
-function toast(msg){
+function toast(msg,action){
   var w = document.getElementById("toastWrap");
   var el = document.createElement("div");
-  el.className = "toast";
+  el.className = "toast" + (action ? " has-action" : "");
+  /* One plain note and one with an undo button at most, so they never pile up over the page. */
+  w.querySelectorAll(action ? ".toast.has-action" : ".toast:not(.has-action)").forEach(function(old){ old.remove(); });
   el.textContent = msg;
+  if(action){
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = action.label;
+    b.addEventListener("click", function(){ el.remove(); action.run(); });
+    el.appendChild(b);
+  }
   w.appendChild(el);
   setTimeout(function(){
     el.style.transition = "opacity .3s ease";
     el.style.opacity = "0";
     setTimeout(function(){ el.remove(); }, 320);
-  }, 2400);
+  }, action ? 7000 : 2400);
 }
 
 /* Binary media stays in IndexedDB, never in localStorage. URLs are ephemeral. */
@@ -1531,15 +1558,25 @@ function discardDraftMedia(){
 }
 function blobDataURL(blob){return new Promise(function(resolve,reject){var r=new FileReader();r.onload=function(){resolve(r.result);};r.onerror=function(){reject(Error('无法读取媒体备份'));};r.readAsDataURL(blob);});}
 async function exportBackup(){
-  var button=document.getElementById('btnExport');button.disabled=true;
+  var button=document.getElementById('btnExport'),status=document.getElementById('backupStatus');if(button.disabled)return;button.disabled=true;readyBackup=null;document.getElementById('backupSave').hidden=true;
   try{
-    var data=sharedState();data.backupVersion=3;data.assets=Object.create(null);
-    for(var d of data.dates){for(var m of recordMedia(d)){if(m.src)continue;var blob=m.localKey?await assetStore('readonly',m.localKey):null;
+    var data=sharedState();data.backupVersion=3;delete data.trash;
+    var list=[];data.dates.forEach(function(d){recordMedia(d).forEach(function(m){if(!m.src)list.push(m);});});
+    var text=JSON.stringify(data),parts=[text.slice(0,-1)+',"assets":{'];
+    for(var i=0;i<list.length;i++){
+      var m=list[i];status.textContent='正在打包 '+(i+1)+' / '+list.length+'，请不要关掉网页…';
+      var blob=m.localKey?await assetStore('readonly',m.localKey):null;
       if(!blob&&m.cloud&&sbClient){var result=await sbClient.storage.from('diary-media').download(m.cloud.path);if(result.error)throw result.error;blob=result.data;}
-      if(!blob)throw Error('「'+(m.name||m.id)+'」未载入，备份未完成');data.assets[m.id]=await blobDataURL(blob);
-    }}
-    var url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=SITE_NAME+'-含媒体备份-'+todayISO()+'.json';a.click();setTimeout(function(){URL.revokeObjectURL(url);},1000);toast('备份已导出，包含本机照片和视频');
-  }catch(e){toast('备份未完成：'+e.message);}finally{button.disabled=false;}
+      if(!blob)throw Error('「'+(m.name||m.id)+'」未载入，备份未完成');
+      parts.push(new Blob([(i?',':'')+JSON.stringify(m.id)+':'+JSON.stringify(await blobDataURL(blob))]));
+    }
+    parts.push('}}');
+    var name=SITE_NAME+'-含媒体备份-'+todayISO()+'.json';readyBackup=new File(parts,name,{type:'application/json'});
+    var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
+    status.textContent='打包好了，'+list.length+' 个影像，共 '+sizeText(readyBackup.size)+'。';
+    /* iPhones only open the save sheet from a fresh tap. */
+    if(ios)document.getElementById('backupSave').hidden=false;else await saveReadyBackup();
+  }catch(e){status.textContent='备份未完成：'+friendlyCloudError(e.message);toast('备份未完成：'+friendlyCloudError(e.message));}finally{button.disabled=false;}
 }
 async function importBackup(file){
   var parsed=JSON.parse(await file.text()),assets=parsed.assets||{},next=normalizeState(parsed),staged=[],mapping=new Map(),previous=state;
@@ -1678,7 +1715,7 @@ function mergeDocuments(base,mine,theirs){
   }
   function entries(b,m,t){return mergeFields(b||null,m||{},t||{},{},[]);}
   function config(b,m,t){return mergeFields(b,m,t,{placeBook:function(x,y,z){return mergeFields(x||null,y||{},z||{},{same:entries,names:entries,apart:entries},[]);}},[]);}
-  var document=mergeFields(base?tidy(base):null,tidy(mine),tidy(theirs),{dates:dates,messages:plainList,proposals:plainList,config:config},[]);
+  var document=mergeFields(base?tidy(base):null,tidy(mine),tidy(theirs),{dates:dates,messages:plainList,proposals:plainList,trash:plainList,config:config},[]);
   return {document:JSON.parse(JSON.stringify(document)),conflicts:conflicts};
 }
 function saveSyncBase(document,revision){
@@ -1887,6 +1924,7 @@ async function enterConnectedDiary(diaryId){
   /* Only an album that never loaded keeps the gate closed. A failed upload must not lock someone out of
      memories already on this device; backend.status keeps the error visible and the edit stays queued. */
   if(!backend.ready)throw Error(backend.status||'相册还没有载入，请重试。');
+  if(typeof purgeTrash==='function'&&!backend.dirty&&purgeTrash())save();
   hideEmailEntry();renderCloudUI();
 }
 async function submitEmailEntry(email){
@@ -2137,6 +2175,7 @@ function queueDraftMedia(m,file,generation){
   mediaWork=mediaWork.catch(function(){}).then(async function(){
     if(generation!==photoGeneration)return;
     try{
+      if(typeof shrinkPhoto==='function'){var small=await shrinkPhoto(file);if(generation!==photoGeneration)return;if(small!==file){file=small;m.mime=small.type;m.size=small.size;m.small=true;}}
       m.status='保存到这台设备…';renderPhotoPre();await assetStore('readwrite',m.localKey,file);
       if(generation!==photoGeneration){await assetStore('readwrite',m.localKey,null);return;}
       var old=mediaCache.get(m.id);if(old&&old.startsWith('blob:'))URL.revokeObjectURL(old);mediaCache.set(m.id,URL.createObjectURL(file));
@@ -2616,7 +2655,8 @@ function writeNews(news){try{localStorage.setItem(NEWS_KEY,JSON.stringify({space
 function noteArrivals(before,after){
   var news=readNews(),count=0;
   function add(kind,author){
-    var had=before[kind].map(function(x){return x.id;});
+    /* A memory that comes back from 最近删除 is not news either. */
+    var had=before[kind].concat(before.trash||[]).map(function(x){return x.id;});
     after[kind].forEach(function(x){if(had.indexOf(x.id)<0&&news[kind].indexOf(x.id)<0&&!x.sample&&x[author]!==backend.user){news[kind].push(x.id);count++;}});
   }
   add('dates','by');add('messages','authorId');
@@ -2741,7 +2781,7 @@ function renderMessages(){
     var time=new Date(m.at),stamp=isNaN(time)?'':time.toLocaleString('zh-CN',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
     return '<article class="msg"><div class="head"><span class="nm">'+esc(name)+' 写给 '+esc(to)+(isFresh('messages',m.id)?'<span class="new-mark">新</span>':'')+'</span><time class="at" datetime="'+esc(m.at)+'">'+esc(stamp)+'</time><button class="del" data-mdel="'+esc(m.id)+'" aria-label="删除这封信">'+icon('trash')+'</button></div><p class="txt">'+esc(m.text)+'</p><p class="letter-sign">想你的，'+esc(name)+'</p></article>';
   }).join('');
-  root.querySelectorAll('[data-mdel]').forEach(function(b){b.addEventListener('click',function(){if(!window.confirm('删除这封写给彼此的信吗？'))return;state.messages=state.messages.filter(function(m){return m.id!==b.dataset.mdel;});if(!save())return;renderMessages();renderHome();toast('这封信已删除');});});
+  root.querySelectorAll('[data-mdel]').forEach(function(b){b.addEventListener('click',function(){if(!window.confirm('删除这封信吗？30 天内可以在设置的「最近删除」里找回。'))return;var gone=state.messages.find(function(m){return m.id===b.dataset.mdel;});if(gone)putInTrash('message',gone);state.messages=state.messages.filter(function(m){return m.id!==b.dataset.mdel;});if(!save())return;renderMessages();renderHome();toast('这封信已删除',{label:'撤销',run:function(){undoDelete('message',b.dataset.mdel);}});});});
 }
 
 /* ===== 回忆详情 ===== */
@@ -2877,7 +2917,10 @@ document.getElementById("dateForm").addEventListener("submit", function(e){
   }
   if(editingId){
     var i = state.dates.findIndex(function(x){ return x.id === editingId; });
-    if(i >= 0) state.dates[i] = Object.assign({}, state.dates[i], rec);
+    if(i >= 0){
+      recordMedia(state.dates[i]).forEach(function(m){ if(!rec.media.some(function(x){ return x.id === m.id; })) putInTrash('media', cleanMedia(m), {dateId: editingId, title: rec.title}); });
+      state.dates[i] = Object.assign({}, state.dates[i], rec);
+    }
   }else{
     state.dates.unshift(rec);
   }
@@ -2888,14 +2931,214 @@ document.getElementById("dateForm").addEventListener("submit", function(e){
 });
 document.getElementById("dateCancel").addEventListener("click", closeDateModal);
 function closeDateModal(){ discardDraftMedia();photoGeneration++; pendingPhotos = 0; document.getElementById("dateSave").disabled = false; document.getElementById("dateModal").classList.remove("open"); }
+/* ===== 最近删除 =====
+   Deleted memories, letters and single photos wait here for 30 days, shared by both people. */
+var TRASH_DAYS=30;
+function putInTrash(kind,item,extra,now){
+  state.trash=(state.trash||[]).filter(function(t){return !(t.id===item.id&&t.kind===kind);});
+  state.trash.push(Object.assign({id:item.id,kind:kind,at:new Date(now||Date.now()).toISOString(),by:backend.user||'',item:item},extra||{}));
+}
+function trashDaysLeft(entry,now){
+  var gone=((now||Date.now())-Date.parse(entry.at))/864e5;return Number.isFinite(gone)?Math.max(0,Math.ceil(TRASH_DAYS-gone)):TRASH_DAYS;
+}
+function restoreFromTrash(kind,id){
+  var entry=(state.trash||[]).find(function(t){return t.id===id&&t.kind===kind;});if(!entry)return 'missing';
+  if(kind==='media'){
+    var d=state.dates.find(function(x){return x.id===entry.dateId;});if(!d)return 'no-memory';
+    var items=recordMedia(d);if(!items.some(function(m){return m.id===id;}))items=items.concat([entry.item]);d.media=items;d.photos=[];
+  }else{
+    var list=kind==='date'?state.dates:state.messages;if(!list.some(function(x){return x.id===id;}))list.unshift(entry.item);
+  }
+  state.trash=state.trash.filter(function(t){return t!==entry;});return 'ok';
+}
+function purgeTrash(now){
+  /* Expired entries go, and so does anything that is alive again because the other phone kept it. */
+  var before=(state.trash||[]).length;
+  state.trash=(state.trash||[]).filter(function(t){
+    if(!t||!t.item||!t.id||trashDaysLeft(t,now)<=0)return false;
+    if(t.kind==='media'){var d=state.dates.find(function(x){return x.id===t.dateId;});return !d||!recordMedia(d).some(function(m){return m.id===t.id;});}
+    return !(t.kind==='date'?state.dates:state.messages).some(function(x){return x.id===t.id;});
+  });
+  return state.trash.length!==before;
+}
+function undoDelete(kind,id){
+  if(restoreFromTrash(kind,id)!=='ok'||!save())return;
+  hydrateMedia().catch(function(){}).then(renderAll);toast('已经恢复');
+}
+function trashName(t){
+  if(t.kind==='date')return '「'+(t.item.title||'没有标题')+'」';
+  if(t.kind==='message')return (t.item.authorName||'')+'的信：'+String(t.item.text||'').slice(0,24);
+  return '「'+(t.title||'一页回忆')+'」里的'+(t.item.kind==='video'?'视频':'照片');
+}
+function trashCover(t){var list=t.kind==='date'?recordMedia(t.item):t.kind==='media'?[t.item]:[];return list.find(function(m){return m.kind==='image';})||list[0];}
+function renderTrash(){
+  var list=(state.trash||[]).slice().sort(function(a,b){return String(b.at).localeCompare(String(a.at));}),root=document.getElementById('trashList');
+  document.getElementById('trashCount').textContent=list.length?list.length+' 样':'空的';
+  root.innerHTML=list.length?list.map(function(t){
+    var cover=trashCover(t),url=cover&&(mediaCache.get(cover.id+':preview')||mediaCache.get(cover.id)),n=t.kind==='date'?recordMedia(t.item).length:0,data='data-kind="'+esc(t.kind)+'" data-id="'+esc(t.id)+'"';
+    return '<li class="trash-item"><span class="trash-cover">'+(url?'<img src="'+esc(url)+'" alt="">':icon(t.kind==='message'?'letter':'book'))+'</span><div class="trash-text"><strong>'+esc(trashName(t))+'</strong><small>'+(n?n+' 个影像 · ':'')+'还能恢复 '+trashDaysLeft(t)+' 天</small></div><div class="trash-actions"><button type="button" class="btn btn-ghost btn-sm" data-trash="restore" '+data+'>恢复</button><button type="button" class="text-action" data-trash="erase" '+data+'>永久删除</button></div></li>';
+  }).join(''):'<li class="trash-empty">这里是空的。删掉的回忆、信和照片，会在这里留 30 天。</li>';
+}
+async function openTrash(){
+  if(purgeTrash())save();renderTrash();
+  document.querySelectorAll('.modal.open').forEach(function(el){el.classList.remove('open');});document.getElementById('trashModal').classList.add('open');
+  /* Covers: this phone's copy first, then a short-lived private link. */
+  var missing=[];
+  for(var t of state.trash||[]){var m=trashCover(t);if(!m||mediaCache.has(m.id)||mediaCache.has(m.id+':preview'))continue;var blob=m.localKey?await assetStore('readonly',m.previewLocalKey||m.localKey).catch(function(){return null;}):null;if(blob)mediaCache.set(m.id+':preview',URL.createObjectURL(blob));else if(m.previewCloud||m.cloud&&m.kind==='image')missing.push({id:m.id,path:(m.previewCloud||m.cloud).path});}
+  if(missing.length&&sbClient){try{var r=await sbClient.storage.from('diary-media').createSignedUrls(missing.map(function(x){return x.path;}),3600);(r.data||[]).forEach(function(x,i){if(x.signedUrl)mediaCache.set(missing[i].id+':preview',x.signedUrl);});}catch(e){}}
+  renderTrash();
+}
+async function handleTrash(action,kind,id){
+  var entry=(state.trash||[]).find(function(t){return t.id===id&&t.kind===kind;});if(!entry)return;
+  if(action==='erase'){
+    if(!window.confirm('永久删除'+trashName(entry)+'？删了就找不回来了。'))return;
+    state.trash=state.trash.filter(function(t){return t!==entry;});if(save())toast('已经永久删除');renderTrash();return;
+  }
+  var result=restoreFromTrash(kind,id);
+  if(result==='no-memory'){toast('先恢复那页回忆，再恢复这张照片');return;}
+  if(result!=='ok'||!save())return;
+  await hydrateMedia().catch(function(){});renderAll();renderTrash();toast('已经恢复');
+}
+
+/* ===== Space ===== */
+var FREE_SPACE=1024*1024*1024,SMALL_EDGE=2560,SMALL_ENOUGH=1.2*1024*1024,spaceReport=null,spaceBusy=false;
+/* A photo big enough for a full screen and a good print, usually a fifth of the original. Returns the
+   original whenever shrinking fails or would not help. */
+async function shrinkPhoto(file){
+  if(!/^image\/(jpeg|png)$/.test(file.type)||file.size<=SMALL_ENOUGH||typeof Image==='undefined')return file;
+  var url=URL.createObjectURL(file);
+  try{
+    var img=new Image();img.src=url;await img.decode();
+    var size=previewDimensions(img.naturalWidth,img.naturalHeight,SMALL_EDGE);if(!size)return file;
+    var canvas=document.createElement('canvas');canvas.width=size.width;canvas.height=size.height;
+    var pen=canvas.getContext('2d');pen.fillStyle='#fff';pen.fillRect(0,0,size.width,size.height);pen.imageSmoothingQuality='high';pen.drawImage(img,0,0,size.width,size.height);
+    var small=await new Promise(function(resolve){canvas.toBlob(resolve,'image/jpeg',.86);});canvas.width=canvas.height=0;
+    return small&&small.type==='image/jpeg'&&small.size>1000&&small.size<file.size*.8?small:file;
+  }catch(e){return file;}finally{URL.revokeObjectURL(url);}
+}
+function storageReport(files,now){
+  var known=JSON.stringify([state.dates,state.trash||[]]),bySize=new Map(),r={used:0,spare:[],spareBytes:0,large:[],saving:0};
+  files.forEach(function(f){
+    var path=backend.space+'/'+f.name;r.used+=f.size;bySize.set(path,f.size);
+    if(known.indexOf(JSON.stringify(path))<0&&now-f.created>7*864e5){r.spare.push(path);r.spareBytes+=f.size;}
+  });
+  state.dates.forEach(function(d){recordMedia(d).forEach(function(m){
+    var size=m.cloud&&bySize.get(m.cloud.path);
+    if(m.kind==='image'&&!m.small&&size>1.2*1048576&&/\.(jpg|png)$/.test(m.cloud.path)){r.large.push(m.id);r.saving+=size-Math.min(size*.75,.9*1048576);}
+  });});
+  return r;
+}
+function sizeText(bytes){var mb=bytes/1048576;return mb>=1000?(mb/1024).toFixed(1)+' GB':mb>=10?Math.round(mb)+' MB':mb.toFixed(1)+' MB';}
+async function loadSpace(){
+  var files=[];
+  for(var offset=0;;offset+=1000){
+    var r=await sbClient.storage.from('diary-media').list(backend.space,{limit:1000,offset:offset});if(r.error)throw r.error;
+    r.data.forEach(function(f){if(f.id)files.push({name:f.name,size:Number(f.metadata&&f.metadata.size)||0,created:Date.parse(f.created_at)});});
+    if(r.data.length<1000)break;
+  }
+  spaceReport=storageReport(files,Date.now());renderSpace();
+}
+function renderSpace(message){
+  var group=document.getElementById('spaceGroup'),r=spaceReport;group.hidden=!r;if(!r)return;
+  document.getElementById('spaceUsed').textContent='照片和视频用了 '+sizeText(r.used)+'，免费空间约 1 GB';
+  var bar=document.getElementById('spaceBar');bar.value=Math.min(1,r.used/FREE_SPACE);bar.textContent=Math.round(r.used/FREE_SPACE*100)+'%';
+  var shrink=document.getElementById('spaceShrink'),clean=document.getElementById('spaceClean');
+  shrink.hidden=!r.large.length;shrink.textContent='缩小 '+r.large.length+' 张旧照片，约省 '+sizeText(r.saving);
+  clean.hidden=!r.spare.length;clean.textContent='清理 '+r.spare.length+' 个没用的文件，'+sizeText(r.spareBytes);
+  shrink.disabled=clean.disabled=spaceBusy;
+  if(message!==undefined)document.getElementById('spaceStatus').textContent=message;
+}
+function spaceReady(){
+  if(spaceBusy)return false;
+  if(!backend.ready||!sbClient||backend.dirty||cloudBusy||activeConflicts().length){renderSpace('先等内容同步完，再来整理。');return false;}
+  return true;
+}
+async function removeSpare(only){
+  /* Only what the person agreed to; the database checks every file again and keeps what is in use or new. */
+  var paths=spaceReport.spare.filter(function(p){return !only||only.indexOf(p)>=0;}),removed=0;
+  for(var i=0;i<paths.length;i+=200){var r=await sbClient.storage.from('diary-media').remove(paths.slice(i,i+200));if(r.error)throw r.error;removed+=(r.data||[]).length;}
+  return removed;
+}
+async function cleanSpace(){
+  if(!spaceReady()||!spaceReport.spare.length)return;
+  if(!window.confirm('清理 '+spaceReport.spare.length+' 个没用的文件？它们不在任何回忆里，也不在最近删除里。清理后找不回来。'))return;
+  spaceBusy=true;renderSpace('正在清理…');
+  try{await cloudPull();await loadSpace();var freed=spaceReport.spareBytes,wanted=spaceReport.spare.length,removed=await removeSpare();await loadSpace();
+    spaceBusy=false;renderSpace(removed>=wanted?'清理好了，空出 '+sizeText(freed)+'。':removed?'清理了 '+removed+' 个，剩下的云端还不让删。':'云端还没有允许清理，需要先在 Supabase 运行 media-cleanup.sql。');
+  }catch(e){spaceBusy=false;renderSpace('没有清理完：'+friendlyCloudError(e.message));}
+}
+async function shrinkArchive(){
+  if(!spaceReady()||!spaceReport.large.length)return;
+  if(!window.confirm('把 '+spaceReport.large.length+' 张旧照片缩小到适合手机和冲印的大小？网站里不再保留原图，所以请先导出一份备份，原图也请留在手机相册。'))return;
+  spaceBusy=true;var replaced=[],ids=spaceReport.large.slice(),done=0,failed=0,skipped=0,space=backend.space;
+  try{
+    for(var i=0;i<ids.length;i++){
+      renderSpace('正在缩小 '+(i+1)+' / '+ids.length+'，请不要关掉网页…');
+      try{
+        var find=function(){for(var d of state.dates){var m=recordMedia(d).find(function(x){return x.id===ids[i];});if(m)return m;}return null;};
+        var item=find();if(!item||!item.cloud)continue;
+        var got=await sbClient.storage.from('diary-media').download(item.cloud.path);if(got.error)throw got.error;
+        var original=got.data.type===item.mime||!/^image\//.test(item.mime||'')?got.data:new Blob([got.data],{type:item.mime}),small=await shrinkPhoto(original);
+        if(small===original){item=find();if(item){item.small=true;skipped++;}continue;}
+        /* The new copy gets its own name; the old file stays until the diary that points to the new one is saved. */
+        var path=await uploadMediaBlob(sbClient,{id:item.id+'-small',name:item.name},small),key=item.id+'-small';
+        if(space!==backend.space)throw Error('空间已改变');
+        await assetStore('readwrite',key,small);item=find();if(!item)continue;
+        var oldKey=item.localKey;replaced.push(item.cloud.path);item.cloud={path:path,project:backend.url,space:space};item.localKey=key;item.mime=small.type;item.size=small.size;item.small=true;done++;
+        var old=mediaCache.get(item.id);mediaCache.set(item.id,URL.createObjectURL(small));if(String(old||'').startsWith('blob:'))URL.revokeObjectURL(old);
+        if(oldKey&&oldKey!==key)await assetStore('readwrite',oldKey,null).catch(function(){});
+        if(done%10===0&&!save())throw Error('这台设备空间不够');
+      }catch(e){failed++;if(networkError(e.message)||/空间/.test(e.message))throw e;}
+    }
+    if((done||skipped)&&!save())throw Error('这台设备空间不够');
+    clearTimeout(cloudPushTimer);renderSpace('正在保存…');
+    if(backend.dirty&&!await cloudPush())throw Error(backend.status||'还没同步完');
+    await loadSpace();var before=spaceReport.used,removed=await removeSpare(replaced);await loadSpace();renderAll();
+    spaceBusy=false;renderSpace('缩小了 '+done+' 张'+(removed?'，空出 '+sizeText(before-spaceReport.used):'')+'。'+(failed?failed+' 张没成功，可以再试一次。':'')+(done&&!removed?'旧文件还占着位置，要等云端允许清理。':''));
+  }catch(e){if(done)save();spaceBusy=false;renderSpace('缩小了 '+done+' 张后停下了：'+friendlyCloudError(e.message)+'。可以再点一次继续。');}
+}
+function initTrashAndSpace(){
+  document.getElementById('openTrash').addEventListener('click',openTrash);
+  document.getElementById('trashClose').addEventListener('click',function(){document.getElementById('trashModal').classList.remove('open');});
+  document.getElementById('trashList').addEventListener('click',function(e){var b=e.target.closest('[data-trash]');if(b)handleTrash(b.dataset.trash,b.dataset.kind,b.dataset.id);});
+  document.getElementById('spaceShrink').addEventListener('click',shrinkArchive);
+  document.getElementById('spaceClean').addEventListener('click',cleanSpace);
+  document.getElementById('backupNow').addEventListener('click',function(){openSettings();document.getElementById('backupGroup').scrollIntoView({block:'start'});exportBackup();});
+  document.getElementById('backupLater').addEventListener('click',function(){postponeBackup();renderBackupNote();});
+  document.getElementById('backupSave').addEventListener('click',saveReadyBackup);
+}
+
+/* ===== Monthly backup ===== */
+var BACKUP_LATER_KEY='two_person_backup_later',readyBackup=null;
+function backupDue(now){
+  if(!backend.ready||state.dates.filter(function(d){return !d.sample;}).length<3)return false;
+  now=now||Date.now();var later=0;try{later=Number(localStorage.getItem(BACKUP_LATER_KEY))||0;}catch(e){}
+  var last=Date.parse(state.config.lastBackup||'');
+  return now>=later&&(!Number.isFinite(last)||now-last>=30*864e5);
+}
+function postponeBackup(now){try{localStorage.setItem(BACKUP_LATER_KEY,String((now||Date.now())+7*864e5));}catch(e){}}
+function renderBackupNote(){
+  document.getElementById('backupNote').hidden=!backupDue();
+  var last=state.config.lastBackup,p=last?fmtDate(last):null;
+  document.getElementById('backupLast').textContent=p?'上次备份：'+p.y+' 年 '+p.m+' 月 '+p.d+' 日':'还没有备份过。';
+}
+function backupStored(){readyBackup=null;document.getElementById('backupSave').hidden=true;state.config.lastBackup=todayISO();if(save()){renderBackupNote();toast('备份好了，记得收好这个文件');}}
+async function saveReadyBackup(){
+  if(!readyBackup)return;
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[readyBackup]})){await navigator.share({files:[readyBackup]});backupStored();return;}
+  }catch(e){if(e.name==='AbortError')return;}
+  var url=URL.createObjectURL(readyBackup),a=document.createElement('a');a.href=url;a.download=readyBackup.name;a.click();setTimeout(function(){URL.revokeObjectURL(url);},60000);backupStored();
+}
 function delDate(id){
   var d = state.dates.find(function(x){ return x.id === id; });
   if(!d) return;
-  if(!window.confirm("要删除「" + d.title + "」这条记录吗？")) return;
+  if(!window.confirm("要删除「" + d.title + "」吗？30 天内可以在设置的「最近删除」里找回。")) return;
+  putInTrash('date', d);
   state.proposals.forEach(function(p){ if(proposalRecord(p) === d){ p.status = "accepted"; delete p.dateId; delete p.completedAt; } });
   state.dates = state.dates.filter(function(x){ return x.id !== id; });
   if(!save()) return; renderAll();
-  toast("已删除这条记录");
+  toast("已删除", {label:"撤销", run:function(){ undoDelete('date', id); }});
 }
 document.getElementById("btnNewDate").addEventListener("click", function(){ openDateModal(); });
 
@@ -2933,7 +3176,8 @@ document.getElementById("musicFab").addEventListener("click", function(){
 /* ===== 设置 ===== */
 document.getElementById("openSettings").addEventListener("click", openSettings);
 function openSettings(){
-  var c=state.config;renderInstall();
+  var c=state.config;renderInstall();renderBackupNote();renderTrash();renderSpace('');
+  if(backend.ready&&sbClient&&!spaceBusy)loadSpace().catch(function(){});
   document.getElementById('setMy').value=c.myName||'';document.getElementById('setHer').value=c.herName||'';
   document.getElementById('setMeet').value=c.meetDate||'';document.getElementById('setTogether').value=c.togetherDate||'';document.getElementById('setSpotify').value=c.spotifyUrl||'';
   document.getElementById('sbUrl').value=backend.url;document.getElementById('sbKey').value=backend.key;renderCloudUI();document.getElementById('settingsModal').classList.add('open');
@@ -2966,7 +3210,7 @@ document.getElementById("msgForm").addEventListener("submit",function(e){e.preve
 
 /* ===== 总渲染 ===== */
 function renderAll(){
-  renderHome(); renderDates(); renderTimeline(); renderPlaces(); renderGallery(); renderMessages(); renderCloudUI(); renderNews();
+  renderHome(); renderDates(); renderTimeline(); renderPlaces(); renderGallery(); renderMessages(); renderCloudUI(); renderNews(); renderBackupNote();
   observeReveal();
 }
 document.querySelectorAll(".nav-link, .brand").forEach(function(a){
@@ -3104,7 +3348,7 @@ renderAll();
 route();
 renderCloudUI();
 
-initGalleryExhibition();initHeart();initPlaces();initNews();initInstall();initBackendUI();initEmailEntryUI();initPolishUI();bootBackend();
+initGalleryExhibition();initHeart();initPlaces();initNews();initInstall();initTrashAndSpace();initBackendUI();initEmailEntryUI();initPolishUI();bootBackend();
 setInterval(function(){if(backend.ready&&!document.hidden)cloudPull().catch(function(){});},60000);
 setInterval(function(){if(backend.ready&&!document.hidden)signCloudMedia().then(renderAll).catch(function(){});},50*60000);
 })();

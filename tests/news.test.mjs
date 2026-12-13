@@ -18,6 +18,7 @@ test('a memory and a letter from the other person are announced; my own from ano
   arrive(h,{dates:[memory('old'),memory('hers','her'),memory('mine','me'),memory('unsigned'),{...memory('s'),sample:true}],messages:[letter('m1','her'),letter('m2','me')]});
   assert.deepEqual(plain(h.readNews()),{dates:['hers','unsigned'],messages:['m1']});
   assert.deepEqual(plain(h.newsLines()).map(l=>l.text),['小雨写了 2 页新回忆','小雨寄来一封信']);
+  const back=phone();back.state.trash=[{id:'restored',kind:'date'}];arrive(back,{dates:[memory('restored','her')],trash:[]});assert.equal(back.newsLines().length,0);
 });
 test('one new memory is named and opens directly; opening a section clears it but keeps the mark for this visit',()=>{
   const h=phone();arrive(h,{dates:[memory('hers','her')]});

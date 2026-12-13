@@ -265,6 +265,19 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:190;op
 @keyframes hmSpark{from{transform:translate(-50%,-50%) scale(.5);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1);opacity:0}}
 @media(max-width:760px){.hero-scene .heart-merge{flex-wrap:wrap}.hm-past{flex-basis:100%;justify-content:flex-start;max-width:none;margin-top:-4px}.hm-past-heart svg{width:24px;height:23px}.hm-past-heart.is-year svg{width:34px;height:32px}}
 @media(prefers-reduced-motion:reduce){.hm-stage svg,.hm-past-heart svg{transition:none}}
+/* Places open their memories; each card has a quiet tidy button. */
+.place-link{min-height:44px;padding:0 2px;text-align:left;border-radius:8px;font-size:14px}.place-link svg{width:14px;height:14px;flex-shrink:0}
+.date-place.place-link{font-size:14px;color:var(--ink-soft)}.place-link:hover,.place-link:focus-visible{color:var(--btn);text-decoration:underline;text-underline-offset:4px;box-shadow:none!important}.place-link::before,.place-open::before{display:none!important}
+.date-places{margin-top:2px;gap:0 14px}.tl-place{display:inline-flex;align-items:center;gap:5px;margin-right:12px;color:var(--ink-soft)}
+.place-card{padding:0;gap:0;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.place-card .place-open{display:flex;align-items:center;gap:14px;flex:1;min-width:0;min-height:88px;padding:18px 4px 18px 18px;text-align:left;box-shadow:none!important;border-radius:12px}
+.place-card .place-open:hover .nm{text-decoration:underline;text-underline-offset:5px}.place-card .pin svg{width:22px;height:22px}
+.place-text{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}.place-card .meta{font-size:13px;margin-top:3px}.place-card .cnt span{font-size:13px}.place-tidy{width:44px;height:44px;flex-shrink:0;margin-right:8px;color:var(--ink-soft)}
+.place-hints{display:grid;gap:12px;margin-bottom:24px}.place-hint{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;padding:16px 18px;border:1px dashed var(--btn);border-radius:12px;background:var(--paper)}
+.place-hint p{margin:0;font-size:15px}.place-hint small{margin-left:8px;font-size:13px;color:var(--ink-soft)}.place-hint div{display:flex;gap:10px;flex-wrap:wrap}
+.place-filter{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:4px 6px 4px 18px;width:fit-content;max-width:100%;border:1px solid var(--btn);border-radius:999px;background:var(--paper);font-size:15px}.place-filter[hidden]{display:none}.place-filter strong{color:var(--btn);overflow-wrap:anywhere}.place-filter button{min-height:44px;padding:0 14px;color:var(--btn);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+#placeForm .field{display:block;margin:0 0 20px}#placeForm label{display:block;margin-bottom:8px;font-size:14px;color:var(--ink-soft)}#placeForm input,#placeForm select{display:block;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:16px}#placeForm input:focus-visible,#placeForm select:focus-visible{outline:2px solid var(--btn);outline-offset:1px}
+.place-spellings{margin:0 0 20px}.place-note{margin:0 0 8px;font-size:14px;color:var(--ink-soft)}.place-alias{display:inline-flex;align-items:center;gap:6px;margin:0 10px 8px 0;padding-left:14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:15px}.place-alias button{min-height:44px;padding:0 14px;color:var(--btn);font-size:14px}
 /* Choosing between two versions of the same words. */
 .conflict-where{margin:6px 0 18px;color:var(--ink-soft);font-size:15px}
 .conflict-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
@@ -357,6 +370,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:190;op
       <button class="btn btn-ghost btn-sm" id="resetDateFilters" hidden>清除筛选</button>
     </div>
     </div>
+    <div class="place-filter" id="placeFilterBar" hidden><span>地点：<strong id="placeFilterName"></strong></span><button type="button" id="placeFilterClear">看全部</button></div>
     <div class="toolbar"><span class="count" id="dateCount" role="status" aria-atomic="true"></span></div>
     <div id="dateList"></div>
   </section>
@@ -398,6 +412,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:190;op
         <div class="sub">从熟悉的街角，到第一次抵达的远方。</div>
       </div>
     </div>
+    <div class="place-hints" id="placeHintsBox" hidden></div>
     <div class="place-grid" id="placeGrid"></div>
   </section>
 
@@ -583,6 +598,17 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:190;op
 
     </div>
   </div>
+</div>
+
+<datalist id="placeOptions"></datalist>
+<!-- ===== Modal：整理地点 ===== -->
+<div class="modal" id="placeModal" role="dialog" aria-modal="true" aria-labelledby="placeHeading">
+  <div class="modal-box"><h3 id="placeHeading">整理这个地方</h3><form id="placeForm">
+    <div class="field"><label for="placeName">显示的名字</label><input type="text" id="placeName" maxlength="40" autocomplete="off" required></div>
+    <div class="place-spellings" id="placeSpellings"></div>
+    <div class="field"><label for="placeMerge">其实和另一个地方是同一个？</label><select id="placeMerge"></select></div>
+    <div class="modal-foot"><button type="button" class="btn btn-ghost" id="placeCancel">取消</button><button type="submit" class="btn btn-primary">保存</button></div>
+  </form></div>
 </div>
 
 <!-- ===== Modal：两个人都改了同一处 ===== -->
@@ -1101,10 +1127,10 @@ function renderRecent(){
   var add=document.getElementById('recentNew');if(add)add.addEventListener('click',function(){openDateModal();});
 }
 
-function memoryCard(d){
+function memoryCard(d,groups){
   var parts=fmtDate(d.date), items=recordMedia(d),item=items.find(function(m){return m.kind==='image'&&!!mediaURL(m);})||items[0],ph=item?mediaURL(item):null;
   var cover=item?mediaVisual(item,false):'<span class="date-cover-empty"><span class="paper-note">那天的小事，<br>都记得。<small>'+esc(d.date)+'</small></span></span>';
-  var places=(d.places||[]).map(function(p){return '<span class="date-place">'+icon('pin')+esc(p)+'</span>';}).join('');
+  var places=placeButtons(d,'date-place',groups);
   return '<article class="date-card"><div class="date-cover-wrap"><button class="date-cover" data-recall="'+esc(d.id)+'" data-start-photo="'+(item?items.indexOf(item):0)+'" aria-label="翻开回忆：'+esc(d.title)+'">'+cover+(items.length?'<span class="photo-total">'+items.length+' 个影像</span>':'')+'</button><button class="favorite-btn" data-favorite="'+esc(d.id)+'" aria-pressed="'+String(!!d.favorite)+'" aria-label="'+(d.favorite?'取消收藏':'收藏回忆')+'：'+esc(d.title)+'">'+icon('heart')+'</button></div><div class="date-info"><div class="date-meta"><time datetime="'+esc(d.date)+'">'+parts.y+' 年 '+parts.m+' 月 '+parts.d+' 日</time>'+(d.sample?'<span class="sample-flag">示例</span>':'')+'</div><div class="date-top"><button class="date-title" data-recall="'+esc(d.id)+'">'+esc(d.title)+'</button>'+(d.mood?'<span class="mood">'+esc(d.mood)+'</span>':'')+'</div>'+(places?'<div class="date-places">'+places+'</div>':'')+(d.story?'<p class="date-story">'+esc(d.story)+'</p>':'')+'<div class="date-foot"><button class="text-link read-memory" data-recall="'+esc(d.id)+'">翻开这一页 '+icon('arrow')+'</button><button class="icon-btn" data-edit="'+esc(d.id)+'" aria-label="编辑回忆：'+esc(d.title)+'">'+icon('edit')+'</button><button class="icon-btn danger" data-del="'+esc(d.id)+'" aria-label="删除回忆：'+esc(d.title)+'">'+icon('trash')+'</button></div></div></article>';
 }
 
@@ -1121,7 +1147,7 @@ function toggleFavorite(id){
 function renderRecallContent(d,photoIdx){
   document.getElementById('recallFavorite').hidden=false;document.getElementById('recallEdit').hidden=false;recallDateId=d.id;
   recallPhotos=recordMedia(d);recallPhotoIndex=Math.max(0,Math.min(photoIdx||0,recallPhotos.length-1));
-  var parts=fmtDate(d.date),places=(d.places||[]).map(function(p){return '<span class="pill">'+icon('pin')+esc(p)+'</span>';}).join('');
+  var parts=fmtDate(d.date),places=placeButtons(d,'pill');
   var visual=recallPhotos.length?'<div class="recall-visual"><div class="recall-hero" id="recallMediaVisual"></div><p class="recall-caption" id="recallCaption"></p><div class="recall-photo-nav"><button type="button" id="recallPrev" aria-label="上一个媒体">←</button><span id="recallPhotoCount" aria-live="polite"></span><button type="button" id="recallNext" aria-label="下一个媒体">→</button></div><div class="recall-photo-strip" role="group" aria-label="切换媒体">'+recallPhotos.map(function(m,i){return '<button type="button" data-recall-photo="'+i+'" aria-label="查看第'+(i+1)+'个媒体">'+(m.kind==='video'?'<span aria-hidden="true">▶</span>':mediaVisual(m,false))+'</button>';}).join('')+'</div></div>':'';
   document.getElementById('recallBody').innerHTML='<div class="recall-layout '+(!recallPhotos.length?'no-photos':'')+'">'+visual+'<div class="recall-copy"><p class="recall-kicker">我们的日常'+(d.sample?' · 示例':'')+'</p><h2 class="recall-title">'+esc(d.title)+'</h2><p class="recall-meta">'+parts.y+' 年 '+parts.m+' 月 '+parts.d+' 日</p>'+(places?'<div class="recall-places">'+places+'</div>':'')+'<section class="quick-caption" aria-label="这张影像的说明"><div class="quick-caption-head"><span>这一刻</span><button type="button" class="text-action" id="quickCaptionEdit">写一句话</button></div><p class="quick-caption-text" id="quickCaptionText"></p><form id="quickCaptionForm" hidden><label for="quickCaptionInput">照片或视频的说明</label><textarea id="quickCaptionInput" maxlength="500" rows="3" placeholder="那天，有什么想记住？"></textarea><div class="quick-caption-actions"><button type="button" class="btn btn-ghost" id="quickCaptionCancel">取消</button><button type="submit" class="btn btn-primary">保存说明</button></div></form><p class="quick-caption-status" id="quickCaptionStatus" role="status"></p><button type="button" class="cover-action" id="quickCover">设为首页封面</button></section><p class="recall-story">'+esc(d.story||'镜头替我们记住了这一天。')+'</p><p class="media-edit-hint">想补充这一天的故事，可以选择「编辑这一天」。</p></div></div>';
   initQuickCaption();
@@ -1206,19 +1232,159 @@ function dayCount(iso){
   if(new Date(start).toISOString().slice(0,10)!==value)return 0;
   return Math.max(0,Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-start)/86400000)+1);
 }
-function placeCounts(){
-  var map = Object.create(null);
+function ownValue(map,key){return map&&Object.prototype.hasOwnProperty.call(map,key)?map[key]:undefined;}
+/* ===== Places =====
+   Memories keep what was typed. Spellings meet through a key without case, spaces, accents or punctuation;
+   config.placeBook remembers what the two people decided: same (one place), names (shown name), apart (not the same). */
+function placeKey(name){
+  var text=String(name||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  return text.replace(/[\s\p{P}\p{S}]+/gu,'')||text.trim();
+}
+function placeBook(){
+  var book=state.config.placeBook;
+  if(!book||typeof book!=='object')book=state.config.placeBook={};
+  ['same','names','apart'].forEach(function(k){if(!book[k]||typeof book[k]!=='object')book[k]={};});
+  return book;
+}
+function resolvePlaceKey(key){
+  var same=placeBook().same,seen=[];
+  while(typeof ownValue(same,key)==='string'&&seen.indexOf(key)<0){seen.push(key);key=ownValue(same,key);}
+  /* A circle made by two phones at once settles on one fixed member. */
+  return seen.indexOf(key)>=0?seen.slice(seen.indexOf(key)).sort()[0]:key;
+}
+function placeGroups(){
+  var groups=new Map(),book=placeBook();
   state.dates.forEach(function(d){
-    (d.places || []).forEach(function(p){
-      var k = String(p).trim();
-      if(!k) return;
-      map[k] = map[k] || { n: 0, first: d.date, last: d.date };
-      map[k].n++;
-      if(d.date < map[k].first) map[k].first = d.date;
-      if(d.date > map[k].last) map[k].last = d.date;
+    (d.places||[]).forEach(function(raw){
+      raw=String(raw).normalize('NFKC').trim();if(!raw)return;
+      var own=placeKey(raw),key=resolvePlaceKey(own),g=groups.get(key);
+      if(!g){g={key:key,spellings:new Map(),dates:[]};groups.set(key,g);}
+      var sp=g.spellings.get(raw)||{name:raw,key:own,n:0};sp.n++;g.spellings.set(raw,sp);
+      if(g.dates.indexOf(d)<0)g.dates.push(d);
     });
   });
-  return map;
+  /* Among equally common spellings: "1U" over "1u", and "1 Utama" over both "1 utama" and "1 UTAMA". */
+  function neat(name){return !/\p{Lu}/u.test(name)?0:!/\p{Ll}/u.test(name)&&name.length>5?1:2;}
+  function better(a,b){return b.n-a.n||neat(b.name)-neat(a.name)||b.name.length-a.name.length||(a.name<b.name?-1:1);}
+  return Array.from(groups.values()).map(function(g){
+    var all=Array.from(g.spellings.values()).sort(better),main=all.filter(function(x){return x.key===g.key;})[0]||all[0],byKey=new Map();
+    all.forEach(function(x){if(x.key!==g.key&&!byKey.has(x.key))byKey.set(x.key,{key:x.key,name:x.name});});
+    var days=g.dates.map(function(d){return d.date;}).sort();
+    return {key:g.key,name:ownValue(book.names,g.key)||main.name,spellings:all.map(function(x){return x.name;}),aliases:Array.from(byKey.values()),dates:g.dates,first:days[0],last:days[days.length-1]};
+  }).sort(function(a,b){return b.dates.length-a.dates.length||String(b.last).localeCompare(String(a.last));});
+}
+function memoryPlaces(d,groups){
+  var out=[];groups=groups||placeGroups();
+  (d.places||[]).forEach(function(raw){
+    if(!String(raw).trim())return;
+    var key=resolvePlaceKey(placeKey(raw)),g=groups.find(function(x){return x.key===key;});
+    if(!out.some(function(x){return x.key===key;}))out.push({key:key,name:g?g.name:String(raw).trim()});
+  });
+  return out;
+}
+function placePair(a,b){return [a,b].sort().join('|');}
+function mergePlaces(from,to){
+  var book=placeBook();from=resolvePlaceKey(from);to=resolvePlaceKey(to);if(from===to)return;
+  delete book.same[to];book.same[from]=to;delete book.apart[placePair(from,to)];
+  if(!ownValue(book.names,to)&&ownValue(book.names,from))book.names[to]=book.names[from];
+  delete book.names[from];
+}
+function splitPlace(key){
+  var book=placeBook(),target=ownValue(book.same,key);if(!target)return;
+  book.apart[placePair(key,resolvePlaceKey(target))]=true;delete book.same[key];
+}
+function keepPlacesApart(a,b){placeBook().apart[placePair(a,b)]=true;}
+function renamePlace(key,name){
+  name=String(name||'').trim().slice(0,40);if(!name)return;
+  var book=placeBook(),next=placeKey(name),taken=resolvePlaceKey(next);
+  if(taken!==key){
+    /* The new name is either free, so later typing of it belongs here, or already another place: then they are one. */
+    if(placeGroups().some(function(g){return g.key===taken;})){mergePlaces(key,taken);key=taken;}
+    else book.same[next]=key;
+  }
+  book.names[key]=name;
+}
+function editDistance(a,b){
+  var row=Array.from({length:b.length+1},function(_,i){return i;});
+  for(var i=1;i<=a.length;i++){var last=row[0];row[0]=i;for(var j=1;j<=b.length;j++){var keep=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,last+(a[i-1]===b[j-1]?0:1));last=keep;}}
+  return row[b.length];
+}
+function placesLookAlike(a,b){
+  return a.spellings.some(function(x){return b.spellings.some(function(y){
+    var p=placeKey(x),q=placeKey(y),words=[x,y].map(function(t){return t.toLowerCase().split(/[\s\p{P}\p{S}]+/u).filter(Boolean);});
+    function initials(key,list){return list.length>1&&key.length>=2&&key===list.map(function(w){return w[0];}).join('');}
+    function begins(short,long){return short.length<long.length&&short.join('').length>=4&&short.every(function(w,i){return w===long[i];});}
+    if(initials(p,words[1])||initials(q,words[0])||begins(words[0],words[1])||begins(words[1],words[0]))return true;
+    var size=Math.min(p.length,q.length);return size>=6&&/^[\x00-\x7f]+$/.test(p+q)&&p.replace(/\D/g,'')===q.replace(/\D/g,'')&&editDistance(p,q)<=1;
+  });});
+}
+function placeSuggestions(){
+  var groups=placeGroups(),apart=placeBook().apart,out=[],done={};
+  function add(a,b,ai){var pair=placePair(a.key,b.key);if(a===b||ownValue(apart,pair)||done[pair])return;done[pair]=true;out.push({a:a,b:b,ai:ai});}
+  groups.forEach(function(a,i){groups.slice(i+1).forEach(function(b){if(placesLookAlike(a,b))add(a,b,false);});});
+  placeHints.forEach(function(names){
+    var found=names.map(function(n){var key=resolvePlaceKey(placeKey(n));return groups.find(function(g){return g.key===key;});}).filter(Boolean);
+    found.slice(1).forEach(function(g){add(found[0],g,true);});
+  });
+  return out;
+}
+/* Names that letters cannot connect, such as a Chinese and an English name, go to the optional helper on the
+   couple's own Supabase. It sees place names only, runs once per new set of names, and only ever suggests. */
+var PLACE_HINTS_KEY='two_person_place_hints',placeHints=[],placesAsked='',placeHelperOff=false,placeFilter='';
+try{var savedHints=JSON.parse(localStorage.getItem(PLACE_HINTS_KEY)||'{}');placeHints=Array.isArray(savedHints.groups)?savedHints.groups:[];placesAsked=String(savedHints.asked||'');}catch(e){}
+async function askPlaceHelper(){
+  if(placeHelperOff||!backend.ready||!sbClient)return;
+  var names=placeGroups().map(function(g){return g.name;}).slice(0,80),asked=names.map(placeKey).sort().join('|');
+  if(names.length<2||asked===placesAsked)return;
+  placeHelperOff=true;
+  try{
+    var session=await sbClient.auth.getSession(),token=session.data.session&&session.data.session.access_token;if(!token)return;
+    var response=await fetch(backend.url+'/functions/v1/place-names',{method:'POST',headers:{'Content-Type':'application/json','apikey':backend.key,'Authorization':'Bearer '+token},body:JSON.stringify({names:names}),cache:'no-store'});
+    /* Not installed, out of quota or offline: the rest works without it, so it stays quiet until the next visit. */
+    if(!response.ok)return;
+    var data=await response.json();placeHints=(Array.isArray(data.groups)?data.groups:[]).filter(function(g){return Array.isArray(g)&&g.every(function(n){return typeof n==='string';});});placesAsked=asked;
+    try{localStorage.setItem(PLACE_HINTS_KEY,JSON.stringify({groups:placeHints,asked:asked}));}catch(e){}
+    placeHelperOff=false;renderPlaces();
+  }catch(e){}
+}
+function placeButtons(d,className,groups){
+  return memoryPlaces(d,groups).map(function(p){return '<button type="button" class="'+className+' place-link" data-place="'+esc(p.key)+'" aria-label="看看在'+esc(p.name)+'的回忆">'+icon('pin')+esc(p.name)+'</button>';}).join('');
+}
+function openPlace(key){
+  placeFilter=resolvePlaceKey(key);favoritesOnly=false;
+  document.getElementById('dateSearch').value='';document.getElementById('dateMood').value='';
+  document.querySelectorAll('.modal.open').forEach(function(el){el.classList.remove('open');});
+  renderDates();
+  if(location.hash==='#dates')window.scrollTo({top:0,behavior:'instant'});else location.hash='dates';
+}
+function fillPlaceOptions(){
+  document.getElementById('placeOptions').innerHTML=placeGroups().map(function(g){return '<option value="'+esc(g.name)+'"></option>';}).join('');
+}
+var tidyPlaceKey='';
+function openPlaceTidy(key){
+  var groups=placeGroups(),g=groups.find(function(x){return x.key===key;}),modal=document.getElementById('placeModal');
+  if(!g){modal.classList.remove('open');return;}
+  tidyPlaceKey=key;document.getElementById('placeName').value=g.name;
+  document.getElementById('placeSpellings').innerHTML=g.aliases.length?'<p class="place-note">这些写法也算这里：</p>'+g.aliases.map(function(a){return '<span class="place-alias">'+esc(a.name)+'<button type="button" data-split="'+esc(a.key)+'" aria-label="把'+esc(a.name)+'拆开">拆开</button></span>';}).join(''):'<p class="place-note">大小写、空格不同的写法会自动算同一个地方。</p>';
+  document.getElementById('placeMerge').innerHTML='<option value="">不合并</option>'+groups.filter(function(x){return x!==g;}).map(function(x){return '<option value="'+esc(x.key)+'">'+esc(x.name)+'</option>';}).join('');
+  modal.classList.add('open');
+}
+function savePlaceBook(message){if(!save())return false;renderAll();if(message)toast(message);return true;}
+function initPlaces(){
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-place]');if(b){e.preventDefault();openPlace(b.dataset.place);}});
+  document.getElementById('placeFilterClear').addEventListener('click',function(){placeFilter='';renderDates();});
+  document.getElementById('placeGrid').addEventListener('click',function(e){var b=e.target.closest('[data-tidy]');if(b)openPlaceTidy(b.dataset.tidy);});
+  document.getElementById('placeHintsBox').addEventListener('click',function(e){
+    var b=e.target.closest('[data-hint]');if(!b)return;var from=b.dataset.from,to=b.dataset.to;
+    if(b.dataset.hint==='yes'){mergePlaces(from,to);savePlaceBook('合在一起了，以后写哪个都算同一个地方');}else{keepPlacesApart(from,to);savePlaceBook('记住了，它们是两个地方');}
+  });
+  document.getElementById('placeSpellings').addEventListener('click',function(e){var b=e.target.closest('[data-split]');if(!b)return;splitPlace(b.dataset.split);if(savePlaceBook('已经拆开'))openPlaceTidy(tidyPlaceKey);});
+  document.getElementById('placeForm').addEventListener('submit',function(e){
+    e.preventDefault();var target=document.getElementById('placeMerge').value,g=placeGroups().find(function(x){return x.key===tidyPlaceKey;}),name=document.getElementById('placeName').value.trim();
+    if(target)mergePlaces(tidyPlaceKey,target);else if(g&&name&&name!==g.name)renamePlace(tidyPlaceKey,name);
+    document.getElementById('placeModal').classList.remove('open');savePlaceBook(target?'两个地方合在一起了':'地点已保存');
+  });
+  document.getElementById('placeCancel').addEventListener('click',function(){document.getElementById('placeModal').classList.remove('open');});
 }
 function allPhotos(){
   return allMedia().filter(function(m){return m.kind==='image';});
@@ -1453,7 +1619,8 @@ function mergeDocuments(base,mine,theirs){
       return mergeFields(x,y,z,{media:media,places:places},['title','date','mood','story'],report);
     });
   }
-  function config(b,m,t){return mergeFields(b,m,t,{},[]);}
+  function entries(b,m,t){return mergeFields(b||null,m||{},t||{},{},[]);}
+  function config(b,m,t){return mergeFields(b,m,t,{placeBook:function(x,y,z){return mergeFields(x||null,y||{},z||{},{same:entries,names:entries,apart:entries},[]);}},[]);}
   var document=mergeFields(base?tidy(base):null,tidy(mine),tidy(theirs),{dates:dates,messages:plainList,proposals:plainList,config:config},[]);
   return {document:JSON.parse(JSON.stringify(document)),conflicts:conflicts};
 }
@@ -1794,6 +1961,8 @@ function route(){
   if(VIEWS.indexOf(h) < 0) h = 'home';
   if(h!=='gallery'&&document.body.classList.contains('space-is-expanded'))setSpaceExpanded(false);
   var primary = ['dates','timeline','places'].indexOf(h) >= 0 ? 'dates' : h;
+  if(h!=='dates'&&placeFilter){placeFilter='';renderDates();}
+  if(h==='places')askPlaceHelper();
   VIEWS.forEach(function(v){ var section=document.getElementById('view-'+v); if(section) section.classList.toggle('active',v===h); });
   document.querySelectorAll('.nav-link').forEach(function(link){ var active=link.dataset.nav===primary; link.classList.toggle('active',active); if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current'); });
   var archive=document.getElementById('archiveNav'); archive.hidden=primary!=='dates';
@@ -1968,7 +2137,7 @@ function renderHome(){
   document.getElementById('dayUnit').textContent=n>0?'在一起的第 '+n+' 天':'等你写下相遇的那一天';
   document.getElementById('heroDate').textContent=fd.y?fd.y+' 年 '+fd.m+' 月 '+fd.d+' 日，在一起。':'从下一次见面开始。';
   document.getElementById('stDates').textContent=state.dates.length;
-  document.getElementById('stPlaces').textContent=Object.keys(placeCounts()).length;
+  document.getElementById('stPlaces').textContent=placeGroups().length;
   document.getElementById('stPhotos').textContent=allMedia().length;
   document.getElementById('stMessages').textContent=state.messages.length;
   document.getElementById('welcomeNote').hidden=!!c.sync.onboarded||!!c.sync.on||state.dates.length>0||!!backend.ready;
@@ -1999,9 +2168,7 @@ function renderMemory(){
   }
   var d = pickMemory();
   var parts = fmtDate(d.date);
-  var pills = (d.places||[]).map(function(p){
-    return '<span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.1-7-11a7 7 0 0 1 14 0c0 5.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>' + esc(p) + '</span>';
-  }).join("");
+  var pills = placeButtons(d,'pill');
   body.innerHTML =
     '<div class="mem-title">' + esc(d.title) + '</div>' +
     '<div class="mem-date">' + parts.y + " 年 " + parts.m + " 月 " + parts.d + " 日" + (d.mood ? " · 心情：" + esc(d.mood) : "") + '</div>' +
@@ -2031,25 +2198,27 @@ function renderDates(){
   var query=document.getElementById('dateSearch').value.trim().toLocaleLowerCase();
   var mood=document.getElementById('dateMood').value;
   var ascending=document.getElementById('dateSort').value==='asc';
-  document.getElementById('resetDateFilters').hidden=!query&&!mood&&!ascending&&!favoritesOnly;
+  document.getElementById('resetDateFilters').hidden=!query&&!mood&&!ascending&&!favoritesOnly&&!placeFilter;
   document.getElementById('allMemories').setAttribute('aria-pressed',String(!favoritesOnly));
   document.getElementById('favoriteMemories').setAttribute('aria-pressed',String(favoritesOnly));
-  var sorted=state.dates.filter(function(d){return (!favoritesOnly||d.favorite)&&(!mood||d.mood===mood)&&(!query||[d.title,d.story,(d.places||[]).join(' ')].join(' ').toLocaleLowerCase().indexOf(query)>=0);}).sort(function(a,b){return String(a.date).localeCompare(String(b.date))*(ascending?1:-1);});
-  document.getElementById('dateCount').textContent=query||mood||favoritesOnly?'找到 '+sorted.length+' 条回忆，共 '+state.dates.length+' 条':'共 '+state.dates.length+' 条回忆';
+  var groups=placeGroups(),here=placeFilter?groups.find(function(g){return g.key===resolvePlaceKey(placeFilter);}):null;if(!here)placeFilter='';
+  document.getElementById('placeFilterBar').hidden=!here;if(here)document.getElementById('placeFilterName').textContent=here.name;
+  var sorted=state.dates.filter(function(d){return (!here||here.dates.indexOf(d)>=0)&&(!favoritesOnly||d.favorite)&&(!mood||d.mood===mood)&&(!query||[d.title,d.story,(d.places||[]).join(' '),memoryPlaces(d,groups).map(function(p){return p.name+' '+groups.find(function(g){return g.key===p.key;}).spellings.join(' ');}).join(' ')].join(' ').toLocaleLowerCase().indexOf(query)>=0);}).sort(function(a,b){return String(a.date).localeCompare(String(b.date))*(ascending?1:-1);});
+  document.getElementById('dateCount').textContent=here&&!query&&!mood&&!favoritesOnly?'在这里的 '+sorted.length+' 条回忆':query||mood||favoritesOnly?'找到 '+sorted.length+' 条回忆，共 '+state.dates.length+' 条':'共 '+state.dates.length+' 条回忆';
   if(!sorted.length){
     var title=!state.dates.length?'我们的故事，从这一页开始':favoritesOnly&&!query&&!mood?'把喜欢的日子，单独收藏':'还没找到这段回忆';
     var detail=!state.dates.length?'记下见面的地点、照片，或一件想记住的小事。':favoritesOnly&&!query&&!mood?'点击回忆照片右上角的爱心，它就会留在这里。':'换个关键词，或者清除筛选再看看。';
     root.innerHTML='<div class="empty">'+icon('book')+'<div class="t">'+title+'</div><div class="d">'+detail+'</div><button class="btn btn-primary" id="emptyDateAction">'+(!state.dates.length?'写一页回忆':'查看全部回忆')+'</button></div>';
     document.getElementById('emptyDateAction').addEventListener('click',function(){if(!state.dates.length)openDateModal();else resetDateFilters();});return;
   }
-  root.innerHTML=sorted.map(memoryCard).join('');
+  root.innerHTML=sorted.map(function(d){return memoryCard(d,groups);}).join('');
   root.querySelectorAll('[data-recall]').forEach(function(b){b.addEventListener('click',function(){openRecall(b.dataset.recall,Number(b.dataset.startPhoto||0));});});
   root.querySelectorAll('[data-edit]').forEach(function(b){b.addEventListener('click',function(){openDateModal(b.dataset.edit);});});
   root.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){delDate(b.dataset.del);});});
   root.querySelectorAll('[data-favorite]').forEach(function(b){b.addEventListener('click',function(){toggleFavorite(b.dataset.favorite);});});
 }
 function resetDateFilters(){
-  favoritesOnly=false;
+  favoritesOnly=false;placeFilter='';
   document.getElementById('dateSearch').value='';
   document.getElementById('dateMood').value='';
   document.getElementById('dateSort').value='desc';renderDates();
@@ -2300,15 +2469,15 @@ function renderTimeline(){
     body.innerHTML = '<div class="empty"><div class="t">时间线还是空的</div><div class="d">记下第一条约会后，它会出现在这里。</div></div>';
     return;
   }
-  var sorted = state.dates.slice().sort(function(a,b){ return a.date < b.date ? 1 : -1; });
+  var groups = placeGroups(), sorted = state.dates.slice().sort(function(a,b){ return a.date < b.date ? 1 : -1; });
   body.innerHTML = sorted.map(function(d,i){
     var parts = fmtDate(d.date);
-    var pills = (d.places||[]).map(function(p){ return '<span>' + esc(p) + '</span>'; }).join(" · ");
+    var pills = placeButtons(d,'tl-place',groups);
     var story = d.story ? '<div class="st">' + esc(d.story) + '</div>' : "";
     return '<div class="tl-row rv" style="--i:' + i + '"><div class="tl-axis" aria-hidden="true"><span class="tl-dot"></span></div>' +
       '<div class="tl-time"><b>' + parts.m + ' 月 ' + parts.d + ' 日</b>' + parts.y + ' 年</div>' +
       '<div class="tl-card"><div class="t">' + esc(d.title) + (d.mood ? '<span class="mood">' + esc(d.mood) + '</span>' : "") + '</div>' +
-      (pills ? '<div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.1-7-11a7 7 0 0 1 14 0c0 5.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>' + pills + '</div>' : "") +
+      (pills ? '<div class="pl">' + pills + '</div>' : "") +
       story + '<button class="text-link tl-open" data-timeline-id="' + esc(d.id) + '">翻开这一页 ↗</button></div></div>';
   }).join("");
   body.querySelectorAll("[data-timeline-id]").forEach(function(b){b.addEventListener("click",function(){openRecall(b.dataset.timelineId,0);});});
@@ -2317,21 +2486,24 @@ function renderTimeline(){
 
 /* ===== 渲染：足迹 ===== */
 function renderPlaces(){
-  var grid = document.getElementById("placeGrid");
-  var map = placeCounts();
-  var keys = Object.keys(map);
-  if(!keys.length){
-    grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="t">还没有足迹</div><div class="d">每一条约会里写下的地点，都会出现在这里。</div></div>';
+  var grid=document.getElementById('placeGrid'),groups=placeGroups(),box=document.getElementById('placeHintsBox'),hints=placeSuggestions().slice(0,3);
+  box.hidden=!hints.length;
+  box.innerHTML=hints.map(function(h){
+    /* The fuller name stays; the short one becomes another way to write it. */
+    var keep=h.a.name.length>=h.b.name.length?h.a:h.b,other=keep===h.a?h.b:h.a,data='data-from="'+esc(other.key)+'" data-to="'+esc(keep.key)+'"';
+    return '<div class="place-hint"><p>「'+esc(other.name)+'」和「'+esc(keep.name)+'」是同一个地方吗？'+(h.ai?'<small>AI 猜的</small>':'')+'</p><div><button type="button" class="btn btn-primary btn-sm" data-hint="yes" '+data+'>是，合在一起</button><button type="button" class="btn btn-ghost btn-sm" data-hint="no" '+data+'>不是</button></div></div>';
+  }).join('');
+  if(!groups.length){
+    grid.innerHTML='<div class="empty" style="grid-column:1/-1"><div class="t">还没有足迹</div><div class="d">每一条约会里写下的地点，都会出现在这里。</div></div>';
     return;
   }
-  keys.sort(function(a,b){ return map[b].n - map[a].n; });
-  grid.innerHTML = keys.map(function(k,i){
-    var m = map[k];
-    var fp = fmtDate(m.first);
-    return '<div class="place-card rv" style="--i:' + i + '"><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.1-7-11a7 7 0 0 1 14 0c0 5.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>' +
-      '<div><div class="nm">' + esc(k) + '</div><div class="meta">第一次去：' + fp.y + " 年 " + fp.m + " 月" + '</div></div>' +
-      '<div class="cnt"><b>' + m.n + '</b><span>次去过</span></div></div>';
-  }).join("");
+  grid.innerHTML=groups.map(function(g,i){
+    var fp=fmtDate(g.first),also=g.aliases.map(function(a){return a.name;}).join('、');
+    return '<div class="place-card rv" style="--i:'+i+'"><button type="button" class="place-open" data-place="'+esc(g.key)+'" aria-label="看看在'+esc(g.name)+'的 '+g.dates.length+' 条回忆"><span class="pin">'+icon('pin')+'</span>'+
+      '<span class="place-text"><span class="nm">'+esc(g.name)+'</span><span class="meta">第一次去：'+fp.y+' 年 '+fp.m+' 月</span>'+(also?'<span class="meta">也写作 '+esc(also)+'</span>':'')+'</span>'+
+      '<span class="cnt"><b>'+g.dates.length+'</b><span>条回忆</span></span></button>'+
+      '<button type="button" class="icon-btn place-tidy" data-tidy="'+esc(g.key)+'" aria-label="整理地点：'+esc(g.name)+'">'+icon('edit')+'</button></div>';
+  }).join('');
   observeReveal();
 }
 
@@ -2477,7 +2649,7 @@ function openDateModal(id){
   });
   draftPhotos = d ? recordMedia(d).map(function(m){return Object.assign({},m);}) : [];
   draftNewKeys=[];
-  renderPlaceRows(d ? (d.places || []) : [""]);
+  fillPlaceOptions();renderPlaceRows(d ? (d.places || []) : [""]);
   document.getElementById("dateDetails").open = !!d;
   renderPhotoPre();
   document.getElementById("dateModal").classList.add("open");
@@ -2491,7 +2663,7 @@ function renderPlaceRows(places){
   var box = document.getElementById("placeRows");
   if(!places.length) places = [""];
   box.innerHTML = places.map(function(p,i){
-    return '<div class="place-row"><input type="text" value="' + esc(p) + '" placeholder="地点，如：Pavilion 商场" data-pi="' + i + '" maxlength="40">' +
+    return '<div class="place-row"><input type="text" value="' + esc(p) + '" placeholder="地点，如：Pavilion 商场" list="placeOptions" autocomplete="off" data-pi="' + i + '" maxlength="40">' +
       '<button type="button" class="rm" data-rm="' + i + '" aria-label="移除这个地点"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>';
   }).join("");
   box.querySelectorAll("[data-rm]").forEach(function(b){
@@ -2507,7 +2679,7 @@ document.getElementById("addPlaceRow").addEventListener("click", function(){
   var box = document.getElementById("placeRows");
   var row = document.createElement("div");
   row.className = "place-row";
-  row.innerHTML = '<input type="text" placeholder="地点，如：Pavilion 商场" maxlength="40">' +
+  row.innerHTML = '<input type="text" placeholder="地点，如：Pavilion 商场" list="placeOptions" autocomplete="off" maxlength="40">' +
     '<button type="button" class="rm" aria-label="移除这个地点"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>';
   box.appendChild(row);
   row.querySelector(".rm").addEventListener("click", function(){
@@ -2788,7 +2960,7 @@ renderAll();
 route();
 renderCloudUI();
 
-initGalleryExhibition();initHeart();initBackendUI();initEmailEntryUI();initPolishUI();bootBackend();
+initGalleryExhibition();initHeart();initPlaces();initBackendUI();initEmailEntryUI();initPolishUI();bootBackend();
 setInterval(function(){if(backend.ready&&!document.hidden)cloudPull().catch(function(){});},60000);
 setInterval(function(){if(backend.ready&&!document.hidden)signCloudMedia().then(renderAll).catch(function(){});},50*60000);
 })();

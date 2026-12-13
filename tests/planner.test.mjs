@@ -26,11 +26,11 @@ function harness(initial = fixture()) {
     renderAll(){ctx.renders=(ctx.renders||0)+1;},closeProposalOverlay(){ctx.closed=true;},
     openDateModal(){ctx.opened=true;},renderPlaceRows(rows){ctx.places=rows;},openRecall(id){ctx.recalled=id;},
     observeReveal(){},bindSpotlight(){},resetDateFilters(){},openDateModal(){ctx.opened=true;},
-    todayISO(){return'2026-11-09';},completingProposalId:null,editingId:null,draftMood:'开心',draftPhotos:[],pendingPhotos:0,favoritesOnly:false,
+    todayISO(){return'2026-11-09';},completingProposalId:null,editingId:null,draftMood:'开心',draftPhotos:[],pendingPhotos:0,favoritesOnly:false,placeFilter:'',
     closeDateModal(){ctx.dateClosed=true;},
   };
   vm.createContext(ctx);
-  const names=['esc','uid','fmtDate','normalizeState','photoSrc','recordMedia','mediaURL','safeMediaURL','mediaVisual','cleanMedia','proposalRecord','proposalStatus','save','persistConfigOnly','sharedState','icon','memoryCard','renderDates','completeProposal','acceptProposal'];
+  const names=['ownValue','placeKey','placeBook','resolvePlaceKey','placeGroups','memoryPlaces','placeButtons','esc','uid','fmtDate','normalizeState','photoSrc','recordMedia','mediaURL','safeMediaURL','mediaVisual','cleanMedia','proposalRecord','proposalStatus','save','persistConfigOnly','sharedState','icon','memoryCard','renderDates','completeProposal','acceptProposal'];
   vm.runInContext(names.map(fn).join('\n'),ctx);
   const start=script.indexOf('document.getElementById("dateForm").addEventListener("submit", function(e){');
   vm.runInContext(script.slice(start,script.indexOf('\n});',start)+4),ctx);

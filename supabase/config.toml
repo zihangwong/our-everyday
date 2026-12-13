@@ -1,2 +1,5 @@
 [functions.email-entry]
 verify_jwt = false
+
+[functions.place-names]
+verify_jwt = false

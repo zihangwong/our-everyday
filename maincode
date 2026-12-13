@@ -273,6 +273,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:190;op
 @media(prefers-reduced-motion:reduce){.hm-stage svg,.hm-past-heart svg{transition:none}}
 /* The styled drop zone opens the picker, so the browser's own button stays out of sight. */
 #photoInput,#importInput,input.file-in[type='file']{display:none}
+.upload-guide{margin-top:12px}
 .space-status{justify-content:flex-end}
 @media(hover:none),(max-width:760px){.space-keyboard{display:none}}
 /* Recently deleted, space and backups. */
@@ -1502,7 +1503,7 @@ function cleanMedia(m){
 }
 function renderPhotoPre(){
   var box=document.getElementById('photoPre'),active=document.activeElement,focusIndex=active&&box.contains(active)?active.dataset.caption:undefined,selection=focusIndex!==undefined?[active.selectionStart,active.selectionEnd]:null;
-  box.innerHTML=draftPhotos.map(function(m,i){return '<article class="draft-media"><div class="draft-media-visual">'+mediaVisual(m,false)+'<button class="x" type="button" data-xph="'+i+'" aria-label="移除第'+(i+1)+'个媒体">×</button></div><label for="caption-'+esc(m.id)+'">'+(i+1)+'. '+(m.kind==='video'?'视频':'照片')+'的 caption</label><textarea id="caption-'+esc(m.id)+'" data-caption="'+i+'" maxlength="500" rows="2" placeholder="给这一刻写一句话">'+esc(m.caption||'')+'</textarea><p class="media-status '+(m.error?'is-error':'')+'">'+esc(m.error||m.status||'已存本机')+'</p>'+(m.error?'<button type="button" class="retry-media" data-retry-media="'+esc(m.id)+'">重试这一个文件</button>':'')+'</article>';}).join('');
+  box.innerHTML=draftPhotos.map(function(m,i){return '<article class="draft-media"><div class="draft-media-visual">'+mediaVisual(m,false)+'<button class="x" type="button" data-xph="'+i+'" aria-label="移除第'+(i+1)+'个媒体">×</button></div><label for="caption-'+esc(m.id)+'">'+(i+1)+'. '+(m.kind==='video'?'视频':'照片')+'的说明</label><textarea id="caption-'+esc(m.id)+'" data-caption="'+i+'" maxlength="500" rows="2" placeholder="给这一刻写一句话">'+esc(m.caption||'')+'</textarea><p class="media-status '+(m.error?'is-error':'')+'">'+esc(m.error||m.status||'已存本机')+'</p>'+(m.error?'<button type="button" class="retry-media" data-retry-media="'+esc(m.id)+'">重试这一个文件</button>':'')+'</article>';}).join('');
   box.querySelectorAll('[data-caption]').forEach(function(el){el.addEventListener('input',function(){draftPhotos[Number(el.dataset.caption)].caption=el.value;});});
   box.querySelectorAll('[data-retry-media]').forEach(function(el){el.addEventListener('click',function(){retryDraftMedia(el.dataset.retryMedia);});});
   box.querySelectorAll('[data-xph]').forEach(function(el){el.addEventListener('click',function(){draftPhotos.splice(Number(el.dataset.xph),1);renderPhotoPre();});});

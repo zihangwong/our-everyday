@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import {readFile} from 'node:fs/promises';
 const source=await readFile(new URL('../maincode',import.meta.url),'utf8');
 function fn(name){const p=source.indexOf('function '+name+'(');assert.ok(p>0,name);return source.slice(source.slice(p-6,p)==='async '?p-6:p,source.indexOf('\n}',p)+2);}
-function context(names,extras={}){const h={URL,state:{config:{togetherDate:'2026-11-08'},dates:[]},mediaCache:new Map(),...extras};vm.createContext(h);vm.runInContext(names.map(fn).join('\n'),h);return h;}
+function context(names,extras={}){const h={URL,rememberUploaded(){},persistConfigOnly(){return true;},state:{config:{togetherDate:'2026-11-08'},dates:[]},mediaCache:new Map(),...extras};vm.createContext(h);vm.runInContext(names.map(fn).join('\n'),h);return h;}
 
 test('the personal cover follows a saved image reference and safely falls back after removal; videos never become still covers',()=>{
   const images=[{id:'video',kind:'video',date:'2026-11-08'},{id:'older',kind:'image',date:'2026-10-05'},{id:'anniversary',kind:'image',date:'2026-11-08'}];

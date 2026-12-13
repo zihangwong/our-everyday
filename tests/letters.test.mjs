@@ -6,7 +6,7 @@ import {webcrypto} from 'node:crypto';
 import {PGlite} from '@electric-sql/pglite';
 const html=await readFile(new URL('../maincode',import.meta.url),'utf8');
 function fn(name){const p=html.indexOf('function '+name+'(');assert.ok(p>0,name);return html.slice(html.slice(p-6,p)==='async '?p-6:p,html.indexOf('\n}',p)+2);}
-function harness(names,extra={}){const h={crypto:webcrypto,backend:{user:'owner',ownerId:'owner',space:'diary',ready:true,revision:4,dirty:false,status:''},state:{config:{myName:'阿明',herName:'小雨'},dates:[],messages:[],meta:{updatedAt:'start'}},persistConfigOnly:()=>true,persistBackend(){},normalizeState:d=>structuredClone(d),...extra};vm.createContext(h);vm.runInContext(names.map(fn).join('\n'),h);return h;}
+function harness(names,extra={}){const h={crypto:webcrypto,backend:{user:'owner',ownerId:'owner',space:'diary',ready:true,revision:4,dirty:false,status:''},state:{config:{myName:'阿明',herName:'小雨'},dates:[],messages:[],meta:{updatedAt:'start'}},persistConfigOnly:()=>true,persistBackend(){},normalizeState:d=>structuredClone(d),saveSyncBase(){},...extra};vm.createContext(h);vm.runInContext(names.map(fn).join('\n'),h);return h;}
 
 test('the composer derives the two signatures from the signed-in member and contains no author picker',()=>{
   const h=harness(['currentLetterIdentity','letterWho']);assert.equal(h.currentLetterIdentity().name,'阿明');h.backend.user='partner';assert.equal(h.currentLetterIdentity().name,'小雨');assert.equal(h.currentLetterIdentity().recipient,'阿明');assert.equal(h.letterWho({authorId:'partner',who:'my'}),'her');assert.equal(h.letterWho({authorId:'owner',who:'her'}),'my');h.backend.ownerId='';assert.equal(h.currentLetterIdentity(),null);assert.doesNotMatch(html,/id="msgWho"|data-who=/);
@@ -14,7 +14,7 @@ test('the composer derives the two signatures from the signed-in member and cont
 test('a new authoritative letter response retains simultaneous local edits; an idempotent replay cannot advance a stale local revision over remote edits',()=>{
   const h=harness(['applySentLetter']);const result={revision:5,message:{id:'m',authorId:'owner'},document:{config:{},dates:[],messages:[{id:'m'}],meta:{updatedAt:'remote'}},replayed:false};
   h.state.dates=[{id:'local-edit'}];h.state.meta.updatedAt='changed';const saved=h.applySentLetter(result,'start');assert.equal(saved.needsSync,true);assert.equal(h.state.dates[0].id,'local-edit');assert.equal(h.state.messages[0].id,'m');assert.equal(h.backend.revision,5);
-  h.backend.revision=4;result.replayed=true;result.revision=8;assert.equal(h.applySentLetter(result,'start').needsSync,false);assert.equal(h.backend.revision,4);assert.match(h.backend.status,/备份/);
+  h.backend.revision=4;result.replayed=true;result.revision=8;assert.equal(h.applySentLetter(result,'start').needsSync,true);assert.equal(h.backend.revision,4,'the next sync sees the newer revision and merges');assert.equal(h.backend.status,'');
 });
 test('network retries reuse the same letter ID and send no client-selected name or role',async()=>{
   const elements=new Map([['msgText',{value:'给你的一封信'}],['letterStatus',{textContent:''}],['letterCharCount',{textContent:'8'}]]);const calls=[];

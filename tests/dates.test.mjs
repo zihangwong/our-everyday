@@ -11,6 +11,9 @@ test('dates are written one way everywhere, and broken ones stay readable',()=>{
   assert.equal(ctx.dateText(''),'');assert.equal(ctx.dateText('很久以前'),'很久以前');
   assert.doesNotMatch(source,/<(span|small|time)[^>]*>'\+esc\((d|m|item)\.date\)/);
 });
-test('the letters page never shows an empty 相识于',()=>{
-  assert.match(source,/c\.meetDate\?'相识于 '/);
+test('a letter shows its day and hour, and an old letter with only a day gets no made-up hour',()=>{
+  const ctx=vm.createContext({});vm.runInContext(['fmtDate','dateText','letterTime'].map(fn).join('\n'),ctx);
+  assert.equal(ctx.letterTime('2026-10-05'),'2026 年 10 月 5 日');
+  assert.match(ctx.letterTime('2026-12-11T12:00:00Z'),/^2026 年 12 月 1\d 日 \d\d:\d\d$/);
+  assert.equal(ctx.letterTime('不知道'),'');
 });

@@ -271,6 +271,10 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:190;op
 @keyframes hmSpark{from{transform:translate(-50%,-50%) scale(.5);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1);opacity:0}}
 @media(max-width:760px){.hero-scene .heart-merge{flex-wrap:wrap}.hm-past{flex-basis:100%;justify-content:flex-start;max-width:none;margin-top:-4px}.hm-past-heart svg{width:24px;height:23px}.hm-past-heart.is-year svg{width:34px;height:32px}}
 @media(prefers-reduced-motion:reduce){.hm-stage svg,.hm-past-heart svg{transition:none}}
+/* The styled drop zone opens the picker, so the browser's own button stays out of sight. */
+.fld .file-in,.set-group .file-in{display:none}
+.space-status{justify-content:flex-end}
+@media(hover:none),(max-width:760px){.space-keyboard{display:none}}
 /* Recently deleted, space and backups. */
 .toast button{margin-left:14px;min-height:36px;padding:0 10px;color:#F3D9DF;font-size:15px;text-decoration:underline;text-underline-offset:4px}
 .trash-list{list-style:none;margin:0 0 20px;padding:0}.trash-item{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.trash-cover{display:grid;place-items:center;width:60px;height:60px;border-radius:6px;overflow:hidden;background:var(--bg-soft);color:var(--btn)}.trash-cover img{width:100%;height:100%;object-fit:cover}.trash-cover svg{width:24px;height:24px}
@@ -452,9 +456,9 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:190;op
     <div class="gallery-exhibition" id="galleryOrbit"><div class="hero-cover" id="heroCover"></div></div>
     <div id="galleryScatter" hidden>
       <div class="space-heading"><div><p>走进，我们的日常。</p><small id="spaceHelp"><span class="space-help-desktop">拖动看向四周 · 滚轮前进或后退</span><span class="space-help-mobile">左右拖动 · 点「前进」或「后退」探索</span> · 点照片，翻开那一天</small></div><button type="button" class="space-expand" id="spaceExpand" aria-expanded="false">展开漫游 ↗</button></div>
-      <div class="space-viewport" id="spaceViewport" tabindex="0" role="region" aria-label="可拖动与滚轮漫游的3D照片空间" aria-describedby="spaceHelp"><div class="space-world" id="spaceWorld"></div><div class="space-empty" id="spaceEmpty">上传第一组照片，让回忆在这里相遇。</div><div class="space-status"><span id="spaceDepth">空间深度 0%</span><span id="spacePosition"></span></div></div>
+      <div class="space-viewport" id="spaceViewport" tabindex="0" role="region" aria-label="可拖动与滚轮漫游的3D照片空间" aria-describedby="spaceHelp"><div class="space-world" id="spaceWorld"></div><div class="space-empty" id="spaceEmpty">上传第一组照片，让回忆在这里相遇。</div><div class="space-status"><span id="spacePosition"></span></div></div>
       <div class="space-toolbar"><div class="space-controls" role="group" aria-label="空间漫游"><button type="button" data-space-move="back">后退</button><button type="button" data-space-move="forward">前进</button><button type="button" data-space-move="reset">回到起点</button><details class="space-pan"><summary>移动视角</summary><div><button type="button" data-space-move="left" aria-label="向左移动视角">←</button><button type="button" data-space-move="right" aria-label="向右移动视角">→</button><button type="button" data-space-move="up" aria-label="向上移动视角">↑</button><button type="button" data-space-move="down" aria-label="向下移动视角">↓</button></div></details></div><div class="space-controls" role="group" aria-label="逐张探索照片"><button type="button" data-space-move="prev" aria-label="漫游到上一张照片">← 上一张</button><button type="button" data-space-move="next" aria-label="漫游到下一张照片">下一张 →</button></div></div>
-      <p class="space-keyboard">手机可拖动并点「前进」。键盘聚焦空间后，用方向键移动、Page Up / Down 前后漫游。</p>
+      <p class="space-keyboard">用键盘也可以：方向键移动，Page Up / Page Down 前后走。</p>
     </div>
     <p class="gallery-count" id="galleryCount"></p>
     <div class="gallery" id="galleryBody"></div>
@@ -536,7 +540,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:190;op
         <textarea id="fStory" placeholder="那天发生了什么，写下来吧…" maxlength="600"></textarea>
       </div>
       <div class="fld">
-        <label>照片和视频（每个都能写caption）</label>
+        <label>照片和视频（每个都能写说明）</label>
         <div class="photo-zone" id="photoZone" role="button" tabindex="0" aria-label="选择照片或视频">
           选择照片或视频 · 一次可选超过9个
         </div>
@@ -711,7 +715,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:190;op
     <div class="set-group" id="spaceGroup" hidden><h4>空间</h4><p class="tip" id="spaceUsed"></p><progress class="space-bar" id="spaceBar" max="1" value="0" aria-label="已用空间"></progress><div class="set-actions"><button type="button" class="btn btn-ghost" id="spaceShrink" hidden></button><button type="button" class="btn btn-ghost" id="spaceClean" hidden></button></div><p class="space-status-text" id="spaceStatus" role="status"></p></div>
     <div class="set-group" id="backupGroup">
       <h4>数据与备份</h4><p class="tip" id="backupLast"></p>
-      <div class="tip">文字与媒体先保存在这台设备。连接Supabase后，通过各自账号在两人私密空间同步。导出备份会包含照片、视频与caption；请妥善保管。</div>
+      <div class="tip">文字与媒体先保存在这台设备。连接Supabase后，通过各自账号在两人私密空间同步。导出备份会包含照片、视频与说明；请妥善保管。</div>
       <div class="set-actions">
         <button class="btn btn-ghost" id="btnExport">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
@@ -1021,7 +1025,7 @@ function createSpaceGallery(viewport,world){
   var items=[],layout=[],nodes=[],camera={x:0,y:0,z:0},target={x:0,y:0,z:0},width=0,height=0,maxTravel=0,frame=0,last=0,pointer=null,suppressUntil=0,visible=true,focusedIndex=0,navigationIndex=null;
   var layoutNarrow=null;
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  var status=document.getElementById('spacePosition'),depthLabel=document.getElementById('spaceDepth');
+  var status=document.getElementById('spacePosition');
   function active(){return galleryMode==='scatter'&&!document.hidden&&visible&&document.getElementById('view-gallery').classList.contains('active')&&!document.querySelector('.modal.open,.proposal-overlay.open,.onboard.open');}
   function paint(){
     world.style.transform='translate3d('+(-camera.x).toFixed(2)+'px,'+(-camera.y).toFixed(2)+'px,'+camera.z.toFixed(2)+'px)';
@@ -1034,7 +1038,6 @@ function createSpaceGallery(viewport,world){
       var score=Math.abs(p.depth+180)+Math.hypot(p.x,p.y)*.7;if(p.visible&&score<nearest){nearest=score;focusedIndex=i;}
     });
     status.textContent=items.length?(focusedIndex+1)+' / '+items.length:'还没有照片';
-    depthLabel.textContent='空间深度 '+(maxTravel?Math.round(camera.z/maxTravel*100):0)+'%';
   }
   function stop(){cancelAnimationFrame(frame);frame=0;last=0;}
   function tick(now){
@@ -1050,7 +1053,7 @@ function createSpaceGallery(viewport,world){
   function render(list){
     items=list;layoutNarrow=viewport.clientWidth<600;layout=spaceLayout(list.length,viewport.clientWidth);maxTravel=layout.reduce(function(max,p){return Math.max(max,-p.z);},0);
     camera=spaceClamp(camera,maxTravel);target=spaceClamp(target,maxTravel);
-    world.innerHTML=list.map(function(m,i){var p=layout[i];if(m.width&&m.height)p.ratio=Math.max(.65,Math.min(1.5,m.width/m.height));return '<figure class="space-print" data-space-index="'+i+'" style="width:'+p.width+'px;--space-ratio:'+p.ratio+';transform:translate(-50%,-50%) translate3d('+p.x.toFixed(2)+'px,'+p.y.toFixed(2)+'px,'+p.z+'px) rotateY('+p.yaw+'deg) rotateZ('+p.tilt+'deg)"><button type="button" aria-haspopup="dialog" aria-label="打开第'+(i+1)+'个影像：'+esc(m.caption||m.title)+'"></button><figcaption><strong>'+esc(m.caption||m.title)+'</strong><span>'+esc(m.date)+'</span></figcaption></figure>';}).join('');
+    world.innerHTML=list.map(function(m,i){var p=layout[i];if(m.width&&m.height)p.ratio=Math.max(.65,Math.min(1.5,m.width/m.height));return '<figure class="space-print" data-space-index="'+i+'" style="width:'+p.width+'px;--space-ratio:'+p.ratio+';transform:translate(-50%,-50%) translate3d('+p.x.toFixed(2)+'px,'+p.y.toFixed(2)+'px,'+p.z+'px) rotateY('+p.yaw+'deg) rotateZ('+p.tilt+'deg)"><button type="button" aria-haspopup="dialog" aria-label="打开第'+(i+1)+'个影像：'+esc(m.caption||m.title)+'"></button><figcaption><strong>'+esc(m.caption||m.title)+'</strong><span>'+esc(dateText(m.date))+'</span></figcaption></figure>';}).join('');
     nodes=Array.from(world.querySelectorAll('.space-print'));document.getElementById('spaceEmpty').hidden=!!list.length;resize();
   }
   function focus(index){if(!items.length)return;navigationIndex=((index%items.length)+items.length)%items.length;focusedIndex=navigationIndex;move(spaceFocus(layout[navigationIndex],maxTravel));}
@@ -1154,7 +1157,7 @@ function renderRecent(){
   var dates=state.dates.slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date));}).slice(0,3);
   root.innerHTML=dates.map(function(d){
     var item=recordMedia(d).find(function(m){return !!mediaURL(m);}),ph=item&&item.kind==='image'?mediaURL(item):null;
-    return '<article class="recent-card"><button class="recent-image" data-home-recall="'+esc(d.id)+'" aria-label="翻开回忆：'+esc(d.title)+'">'+(item?mediaVisual(item,false):'<span class="recent-placeholder">'+icon('letter')+'<span>那天的小事</span></span>')+'</button><div class="recent-meta">'+esc(d.date)+(d.sample?' · 示例':'')+'</div><h3 class="recent-title">'+esc(d.title)+'</h3><p class="recent-text">'+esc(d.story||'这一页，还有些想说的话。')+'</p></article>';
+    return '<article class="recent-card"><button class="recent-image" data-home-recall="'+esc(d.id)+'" aria-label="翻开回忆：'+esc(d.title)+'">'+(item?mediaVisual(item,false):'<span class="recent-placeholder">'+icon('letter')+'<span>那天的小事</span></span>')+'</button><div class="recent-meta">'+esc(dateText(d.date))+(d.sample?' · 示例':'')+'</div><h3 class="recent-title">'+esc(d.title)+'</h3><p class="recent-text">'+esc(d.story||'这一页，还有些想说的话。')+'</p></article>';
   }).join('');
   if(dates.length<3)root.innerHTML+='<article class="recent-card"><button class="recent-image" id="recentNew"><span class="recent-placeholder">'+icon('book')+'<span>下一页，等你写下。</span></span></button><p class="recent-meta">属于我们的日子，还在继续。</p></article>';
   root.querySelectorAll('[data-home-recall]').forEach(function(b){b.addEventListener('click',function(){openRecall(b.dataset.homeRecall,0);});});
@@ -1163,7 +1166,7 @@ function renderRecent(){
 
 function memoryCard(d,groups){
   var parts=fmtDate(d.date), items=recordMedia(d),item=items.find(function(m){return m.kind==='image'&&!!mediaURL(m);})||items[0],ph=item?mediaURL(item):null;
-  var cover=item?mediaVisual(item,false):'<span class="date-cover-empty"><span class="paper-note">那天的小事，<br>都记得。<small>'+esc(d.date)+'</small></span></span>';
+  var cover=item?mediaVisual(item,false):'<span class="date-cover-empty"><span class="paper-note">那天的小事，<br>都记得。<small>'+esc(dateText(d.date))+'</small></span></span>';
   var places=placeButtons(d,'date-place',groups);
   return '<article class="date-card"><div class="date-cover-wrap"><button class="date-cover" data-recall="'+esc(d.id)+'" data-start-photo="'+(item?items.indexOf(item):0)+'" aria-label="翻开回忆：'+esc(d.title)+'">'+cover+(items.length?'<span class="photo-total">'+items.length+' 个影像</span>':'')+'</button><button class="favorite-btn" data-favorite="'+esc(d.id)+'" aria-pressed="'+String(!!d.favorite)+'" aria-label="'+(d.favorite?'取消收藏':'收藏回忆')+'：'+esc(d.title)+'">'+icon('heart')+'</button></div><div class="date-info"><div class="date-meta"><time datetime="'+esc(d.date)+'">'+parts.y+' 年 '+parts.m+' 月 '+parts.d+' 日</time>'+(d.sample?'<span class="sample-flag">示例</span>':'')+(isFresh('dates',d.id)?'<span class="new-mark">新</span>':'')+'</div><div class="date-top"><button class="date-title" data-recall="'+esc(d.id)+'">'+esc(d.title)+'</button>'+(d.mood?'<span class="mood">'+esc(d.mood)+'</span>':'')+'</div>'+(places?'<div class="date-places">'+places+'</div>':'')+(d.story?'<p class="date-story">'+esc(d.story)+'</p>':'')+'<div class="date-foot"><button class="text-link read-memory" data-recall="'+esc(d.id)+'">翻开这一页 '+icon('arrow')+'</button><button class="icon-btn" data-edit="'+esc(d.id)+'" aria-label="编辑回忆：'+esc(d.title)+'">'+icon('edit')+'</button><button class="icon-btn danger" data-del="'+esc(d.id)+'" aria-label="删除回忆：'+esc(d.title)+'">'+icon('trash')+'</button></div></div></article>';
 }
@@ -1260,6 +1263,11 @@ function fmtDate(iso){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(value)) return { y: "", m: 0, d: 0 };
   var p = value.split("-");
   return { y: p[0]||"", m: parseInt(p[1],10)||0, d: parseInt(p[2],10)||0 };
+}
+/* The one way a date is written on the page. */
+function dateText(iso){
+  var p = fmtDate(iso);
+  return p.y ? p.y + ' 年 ' + p.m + ' 月 ' + p.d + ' 日' : String(iso || '');
 }
 function dayCount(iso){
   var value=iso===undefined?state.config.meetDate:iso;if(!/^\d{4}-\d{2}-\d{2}$/.test(value||''))return 0;
@@ -2101,7 +2109,7 @@ function homeCoverItem(){
 function renderHomeCover(){
   var box=document.getElementById('homePersonalCover');if(!box)return;
   var item=homeCoverItem();
-  box.innerHTML=item?'<button type="button" id="openHomeCover" aria-label="翻开封面照片：'+esc(item.title)+'">'+mediaVisual(item,false)+'</button><figcaption><strong>'+esc(item.caption||item.title)+'</strong><time datetime="'+esc(item.date)+'">'+esc(item.date)+'</time></figcaption><button type="button" class="home-cover-change" id="changeHomeCover">更换封面</button>':'<button type="button" id="openHomeCover"><span class="home-cover-empty">把我们的第一张照片，<br>放在这里。</span></button><figcaption><strong>这一页，留给我们。</strong></figcaption>';
+  box.innerHTML=item?'<button type="button" id="openHomeCover" aria-label="翻开封面照片：'+esc(item.title)+'">'+mediaVisual(item,false)+'</button><figcaption><strong>'+esc(item.caption||item.title)+'</strong><time datetime="'+esc(item.date)+'">'+esc(dateText(item.date))+'</time></figcaption><button type="button" class="home-cover-change" id="changeHomeCover">更换封面</button>':'<button type="button" id="openHomeCover"><span class="home-cover-empty">把我们的第一张照片，<br>放在这里。</span></button><figcaption><strong>这一页，留给我们。</strong></figcaption>';
   document.getElementById('openHomeCover').addEventListener('click',function(){if(item)openRecall(item.dateId,item.photoIdx);else openDateModal();});
   var change=document.getElementById('changeHomeCover');if(change)change.addEventListener('click',function(){location.hash='gallery';toast('点开喜欢的照片，选择「设为首页封面」');});
 }
@@ -2245,7 +2253,7 @@ function renderHome(){
   document.getElementById('anniversaryKeepsake').hidden=!fd.y;
   document.getElementById('anniversaryDate').textContent=anniversaryStamp;
   document.getElementById('anniversaryDate').setAttribute('datetime',c.togetherDate||'');
-  document.getElementById('anniversaryFullDate').textContent=fd.y?fd.y+'年'+fd.m+'月'+fd.d+'日':'';
+  document.getElementById('anniversaryFullDate').textContent=fd.y?dateText(c.togetherDate):'';
   document.getElementById('anniversaryOpen').hidden=!state.dates.some(function(d){return d.date===c.togetherDate;});
   document.getElementById('dayNum').textContent=n>0?n:'—';
   document.getElementById('dayUnit').textContent=n>0?'在一起的第 '+n+' 天':'等你写下相遇的那一天';
@@ -2258,7 +2266,7 @@ function renderHome(){
   document.getElementById('ourMyAvatar').textContent=(c.myName||'我').slice(0,1);
   document.getElementById('ourHerAvatar').textContent=(c.herName||'你').slice(0,1);
   document.getElementById('ourNames').textContent=(c.myName||'我')+' & '+(c.herName||'你');
-  document.getElementById('ourSince').textContent=n>0?'相识于 '+c.meetDate+'；从 '+c.togetherDate+' 开始，在一起第 '+n+' 天。':'把相遇的那一天，写进我们的故事。';
+  document.getElementById('ourSince').textContent=n>0?(c.meetDate?'相识于 '+dateText(c.meetDate)+'；从 ':'从 ')+dateText(c.togetherDate)+' 开始，在一起第 '+n+' 天。':'把相遇的那一天，写进我们的故事。';
   updateLetterComposer();
   document.querySelector('.fab-wrap').classList.toggle('has-track',!!spotifyEmbedUrl(c.spotifyUrl));
   renderHomeCover();renderRecent(); renderMemory();renderHeart();
@@ -2623,9 +2631,9 @@ function renderPlaces(){
 
 /* ===== 渲染：照片墙（网格 + 邻位礼让） ===== */
 function renderGallery(){
-  renderCover();var body=document.getElementById('galleryBody'),list=allMedia();
-  document.getElementById('galleryCount').textContent=list.length+' 个瞬间 · '+list.filter(function(m){return m.kind==='video';}).length+' 段视频';
-  body.innerHTML=list.length?list.map(function(m,i){return '<figure data-gi="'+i+'" tabindex="0" role="button" aria-label="查看第'+(i+1)+'个媒体：'+esc(m.caption||m.title)+'">'+mediaVisual(m,false)+'<figcaption class="cap"><strong>'+esc(m.caption||m.title)+'</strong><span>'+esc(m.title)+' · '+esc(m.date)+'</span></figcaption></figure>';}).join(''):'<div class="empty"><div class="t">把你们的照片和视频留在这里</div><div class="d">一次可以选择超过9个文件，每个都能写自己的caption。</div><button type="button" class="btn btn-primary" id="galleryFirst">上传第一组瞬间</button></div>';
+  renderCover();var body=document.getElementById('galleryBody'),list=allMedia(),videos=list.filter(function(m){return m.kind==='video';}).length;
+  document.getElementById('galleryCount').textContent=list.length+' 个瞬间'+(videos?' · '+videos+' 段视频':'');
+  body.innerHTML=list.length?list.map(function(m,i){return '<figure data-gi="'+i+'" tabindex="0" role="button" aria-label="查看第'+(i+1)+'个媒体：'+esc(m.caption||m.title)+'">'+mediaVisual(m,false)+'<figcaption class="cap"><strong>'+esc(m.caption||m.title)+'</strong><span>'+(m.caption?esc(m.title)+' · ':'')+esc(dateText(m.date))+'</span></figcaption></figure>';}).join(''):'<div class="empty"><div class="t">把你们的照片和视频留在这里</div><div class="d">一次可以选择超过9个文件，每个都能写自己的说明。</div><button type="button" class="btn btn-primary" id="galleryFirst">上传第一组瞬间</button></div>';
   var empty=document.getElementById('galleryFirst');if(empty)empty.addEventListener('click',function(){openDateModal();});
   body.querySelectorAll('[data-gi]').forEach(function(el){function open(){var m=list[Number(el.dataset.gi)];openRecall(m.dateId,m.photoIdx);}el.addEventListener('click',open);el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});
   if(galleryMode==='scatter')renderScatter();
@@ -2778,7 +2786,7 @@ function renderMessages(){
   if(!state.messages.length){root.innerHTML='<div class="empty">'+icon('letter')+'<div class="t">有句话，想慢慢说给你听。</div><div class="d">从一件小事开始，写下第一封信。</div><button class="btn btn-ghost" id="startLetter">写给你</button></div>';document.getElementById('startLetter').addEventListener('click',function(){document.getElementById('msgText').focus();});return;}
   root.innerHTML=state.messages.slice().sort(function(a,b){return String(b.at).localeCompare(String(a.at));}).map(function(m){
     var mine=letterWho(m)==='my',name=m.authorName||(mine?(c.myName||'我'):(c.herName||'你')),to=mine?(c.herName||'你'):(c.myName||'我');
-    var time=new Date(m.at),stamp=isNaN(time)?'':time.toLocaleString('zh-CN',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
+    var time=new Date(m.at),stamp=isNaN(time)?'':time.getFullYear()+' 年 '+(time.getMonth()+1)+' 月 '+time.getDate()+' 日 '+String(time.getHours()).padStart(2,'0')+':'+String(time.getMinutes()).padStart(2,'0');
     return '<article class="msg"><div class="head"><span class="nm">'+esc(name)+' 写给 '+esc(to)+(isFresh('messages',m.id)?'<span class="new-mark">新</span>':'')+'</span><time class="at" datetime="'+esc(m.at)+'">'+esc(stamp)+'</time><button class="del" data-mdel="'+esc(m.id)+'" aria-label="删除这封信">'+icon('trash')+'</button></div><p class="txt">'+esc(m.text)+'</p><p class="letter-sign">想你的，'+esc(name)+'</p></article>';
   }).join('');
   root.querySelectorAll('[data-mdel]').forEach(function(b){b.addEventListener('click',function(){if(!window.confirm('删除这封信吗？30 天内可以在设置的「最近删除」里找回。'))return;var gone=state.messages.find(function(m){return m.id===b.dataset.mdel;});if(gone)putInTrash('message',gone);state.messages=state.messages.filter(function(m){return m.id!==b.dataset.mdel;});if(!save())return;renderMessages();renderHome();toast('这封信已删除',{label:'撤销',run:function(){undoDelete('message',b.dataset.mdel);}});});});

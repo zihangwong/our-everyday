@@ -30,7 +30,7 @@ function harness(initial = fixture()) {
     closeDateModal(){ctx.dateClosed=true;},
   };
   vm.createContext(ctx);
-  const names=['ownValue','placeKey','placeBook','resolvePlaceKey','placeGroups','memoryPlaces','placeButtons','esc','uid','fmtDate','normalizeState','photoSrc','recordMedia','mediaURL','safeMediaURL','mediaVisual','cleanMedia','proposalRecord','proposalStatus','save','persistConfigOnly','sharedState','icon','memoryCard','renderDates','completeProposal','acceptProposal'];
+  const names=['ownValue','placeKey','placeBook','resolvePlaceKey','placeGroups','memoryPlaces','placeButtons','esc','uid','fmtDate','dateText','normalizeState','photoSrc','recordMedia','mediaURL','safeMediaURL','mediaVisual','cleanMedia','proposalRecord','proposalStatus','save','persistConfigOnly','sharedState','icon','memoryCard','renderDates','completeProposal','acceptProposal'];
   vm.runInContext(names.map(fn).join('\n'),ctx);
   const start=script.indexOf('document.getElementById("dateForm").addEventListener("submit", function(e){');
   vm.runInContext(script.slice(start,script.indexOf('\n});',start)+4),ctx);

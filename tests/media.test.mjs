@@ -10,7 +10,7 @@ function base(names,extra={}){
     mediaCache:new Map(),draftFiles:new Map(),storeMediaPreview:async()=>false,MAX_MEDIA_BYTES:50*1024*1024,photoGeneration:1,pendingPhotos:0,draftPhotos:[],draftNewKeys:[],mediaWork:Promise.resolve(),
     state:{config:{meetDate:'2026-10-05',togetherDate:'2026-11-08'},dates:[],messages:[],meta:{updatedAt:'first'}},
     backend:{url:'https://project.supabase.co',key:'sb_publishable_test',space:'s1',user:'u1',revision:4,ready:true,dirty:true,status:'',uploads:{}},
-    sbClient:null,cloudBusy:false,notices:[],toast(s){ctx.notices.push(s);},renderPhotoPre(){},renderCloudUI(){},persistConfigOnly(){return true;},persistBackend(){},renderAll(){},activeConflicts:()=>[],memoryEditorOpen:()=>false,saveSyncBase(){},loadSyncBase:()=>null,rememberUploaded(){},networkError:()=>'',
+    sbClient:null,cloudBusy:false,notices:[],toast(s){ctx.notices.push(s);},renderPhotoPre(){},renderCloudUI(){},persistConfigOnly(){return true;},persistBackend(){},renderAll(){},activeConflicts:()=>[],memoryEditorOpen:()=>false,announceArrivals(){},saveSyncBase(){},loadSyncBase:()=>null,rememberUploaded(){},networkError:()=>'',
     document:{getElementById(id){if(!elements.has(id))elements.set(id,{disabled:false,textContent:''});return elements.get(id);}},
     ...extra};if(names.includes('enqueueMedia')&&!names.includes('queueDraftMedia'))names=[...names,'queueDraftMedia'];vm.createContext(ctx);vm.runInContext(names.map(fn).join('\n'),ctx);return ctx;
 }

@@ -55,7 +55,7 @@ test('photos behind or too close to the camera are clipped without non-finite pr
 test('space photo details open immediately and a delayed older transition cannot replace them',()=>{
   const updates=[],rendered=[];
   const h=vm.createContext({state:{dates:[{id:'first'},{id:'second'}]},recallOpenGeneration:0,photoTransition:null,motionReduced:()=>false,document:{activeElement:{querySelector:()=>({style:{}})},querySelector:()=>null,startViewTransition(update){updates.push(update);return{skipTransition(){},finished:Promise.resolve()};}},renderRecallContent(d,index){rendered.push([d.id,index]);}});
-  vm.runInContext(fn('openRecall'),h);
+  h.seeNews=()=>false;vm.runInContext(fn('openRecall'),h);
   h.openRecall('first',2);assert.equal(updates.length,1);assert.equal(rendered.length,0);
   h.openRecall('second',6,true);assert.deepEqual(rendered,[['second',6]]);
   updates[0]();assert.deepEqual(rendered,[['second',6]]);

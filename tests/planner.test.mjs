@@ -26,7 +26,7 @@ function harness(initial = fixture()) {
     renderAll(){ctx.renders=(ctx.renders||0)+1;},closeProposalOverlay(){ctx.closed=true;},
     openDateModal(){ctx.opened=true;},renderPlaceRows(rows){ctx.places=rows;},openRecall(id){ctx.recalled=id;},
     observeReveal(){},bindSpotlight(){},resetDateFilters(){},openDateModal(){ctx.opened=true;},
-    todayISO(){return'2026-11-09';},completingProposalId:null,editingId:null,draftMood:'开心',draftPhotos:[],pendingPhotos:0,favoritesOnly:false,placeFilter:'',
+    todayISO(){return'2026-11-09';},completingProposalId:null,editingId:null,draftMood:'开心',draftPhotos:[],pendingPhotos:0,favoritesOnly:false,placeFilter:'',isFresh:()=>false,
     closeDateModal(){ctx.dateClosed=true;},
   };
   vm.createContext(ctx);

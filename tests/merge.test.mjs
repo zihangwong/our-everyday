@@ -64,7 +64,7 @@ function device(server,extra={}){
     DEFAULT_STATE:{config:{myName:'我',herName:'你',meetDate:'',togetherDate:'',spotifyUrl:'',sync:{on:false}}},BASE_KEY:'base',
     localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},
     backend:{url:'https://p.supabase.co',space:'s',user:'u',revision:0,ready:false,dirty:false,status:'',uploads:{},conflicts:[]},
-    toast(t){d.notices.push(t);},renderAll(){},renderCloudUI(){},persistBackend(){},persistConfigOnly:()=>true,hydrateMedia:async()=>{},scheduleCloudPush(){},
+    toast(t){d.notices.push(t);},renderAll(){},renderCloudUI(){},persistBackend(){},persistConfigOnly:()=>true,hydrateMedia:async()=>{},scheduleCloudPush(){},arrivals:[],announceArrivals(before){d.arrivals.push(d.state.dates.filter(x=>!before.dates.some(y=>y.id===x.id)).map(x=>x.id));},
     openConflictPicker(){d.opened++;},memoryEditorOpen:()=>false,getSupabase:async()=>{if(!d.online)throw new TypeError('Failed to fetch');return server.client;},
     state:{config:{sync:{}},dates:[],messages:[],proposals:[],meta:{updatedAt:''}},...extra};
   vm.createContext(d);vm.runInContext([...MERGE,'normalizeState','sharedState','saveSyncBase','loadSyncBase','activeConflicts','conflictStatus','networkError','friendlyCloudError','rememberUploaded','prepareCloudDocument','mergeRemoteChanges','cloudPush','cloudPull','applyConflictChoice'].map(fn).join('\n'),d);
@@ -75,6 +75,7 @@ test('two phones edit at the same time and both end up with everything',async()=
   one.edit(s=>s.dates.unshift(day('from-one')));two.edit(s=>{s.dates.unshift(day('from-two'));s.dates.find(d=>d.id==='a').mood='甜';});
   assert.equal(await one.cloudPush(),true);assert.equal(await two.cloudPush(),true);await one.cloudPull();
   for(const d of [one,two]){assert.deepEqual(plain(d.state.dates.map(x=>x.id)).sort(),['a','from-one','from-two']);assert.equal(d.state.dates.find(x=>x.id==='a').mood,'甜');assert.equal(d.backend.dirty,false);assert.equal(d.backend.status,'');}
+  assert.deepEqual(plain(two.arrivals),[['from-one']]);assert.deepEqual(plain(one.arrivals),[['from-two']],'each phone hears about the other one, never about its own page or the first load');
 });
 test('a memory deleted on one phone stays deleted after the other phone syncs a separate edit',async()=>{
   const server=cloud(doc([day('a'),day('b')])),one=device(server),two=device(server);await one.cloudPull(true);await two.cloudPull(true);

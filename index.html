@@ -15,6 +15,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20role%3D%22img%22%20aria-labelledby%3D%22title%22%3E%0A%20%20%3Ctitle%20id%3D%22title%22%3E%E4%B8%A4%E4%BA%BA%E4%BB%BD%E7%9A%84%E6%97%A5%E5%B8%B8%20%C2%B7%20%E7%9B%B8%E6%89%A3%E7%9A%84%E5%BF%83%3C%2Ftitle%3E%0A%20%20%3Cpath%20d%3D%22M24%2039C18%2034%207%2027%207%2017C7%209%2016%207%2021%2012C24%2015%2025%2018%2024%2022C22%2027%2017%2028%2015%2024%22%20stroke%3D%22%23682C40%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M24%2039C30%2034%2041%2027%2041%2017C41%209%2032%207%2027%2012C24%2015%2023%2018%2024%2022C26%2027%2031%2028%2033%2024%22%20stroke%3D%22%23AC768A%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Long+Cang&display=swap">
+<!-- Long Cang draws 以 as two loose strokes; this one character comes from another brush font. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E4%BB%A5&display=swap">
 <style>
 /* 两人份的日常 · 私人回忆簿。One palette, one type scale, content first. */
 :root{--bg:#FAF7F2;--bg-soft:#F3ECE8;--card:#fff;--ink:#292326;--ink-soft:#71636A;--btn:#682C40;--btn-hover:#512032;--rose-deep:#682C40;--rose:#B98C99;--lilac:#A69099;--lilac-soft:#F0E6EB;--line:#EADCE1;--serif:'Noto Serif SC','Songti SC',SimSun,serif;--sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;--ease:cubic-bezier(.22,1,.36,1);--r-card:12px;--r-input:8px;--shadow:0 20px 70px rgba(45,24,31,.12)}
@@ -182,7 +184,7 @@ button:is(.text-action,.text-link,.cover-action,.home-cover-change,.space-expand
 @media(prefers-reduced-motion:reduce){button:is(.text-action,.text-link,.cover-action,.home-cover-change,.space-expand){transition:none}}
 .letter-identity{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-height:44px;align-content:center;color:var(--ink-soft);font-size:13px}.letter-identity strong{font-family:var(--serif);font-size:18px;font-weight:500;color:var(--btn)}.letter-account-note{font-size:12px;line-height:1.8;color:var(--ink-soft);margin-top:12px}.letter-status{font-size:13px;line-height:1.8;color:var(--btn);margin-top:9px;min-height:24px;overflow-wrap:anywhere}.msg-form .row{gap:16px;flex-wrap:wrap}.msg-form .send{min-height:46px}@media(max-width:760px){.letter-identity{font-size:13px}.letter-identity strong{font-size:17px}.letter-account-note{font-size:12px}}
 /* v9 film album: warm paper, black film frames with sprocket holes, handwriting for feeling. */
-:root{--bg:#F5EFE6;--bg-soft:#EFE6DC;--paper:#FFFDF8;--ink:#2B2421;--ink-soft:#6B5D57;--line:#E2D6CB;--btn:#6E2B3A;--btn-hover:#4E1F2A;--rose-deep:#6E2B3A;--film:#1E1A18;--film-ink:#F5EFE6;--film-soft:#CBBFB5;--hand:'Long Cang','Ma Shan Zheng',var(--serif);--holes:repeating-linear-gradient(90deg,#F5EFE6d9 0 8px,transparent 8px 17px)}
+:root{--bg:#F5EFE6;--bg-soft:#EFE6DC;--paper:#FFFDF8;--ink:#2B2421;--ink-soft:#6B5D57;--line:#E2D6CB;--btn:#6E2B3A;--btn-hover:#4E1F2A;--rose-deep:#6E2B3A;--film:#1E1A18;--film-ink:#F5EFE6;--film-soft:#CBBFB5;--hand:'Ma Shan Zheng','Long Cang',var(--serif);--holes:repeating-linear-gradient(90deg,#F5EFE6d9 0 8px,transparent 8px 17px)}
 body{background:var(--bg);color:var(--ink)}
 body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:190;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
 .nav{background:rgba(251,247,240,.96);border-bottom-color:var(--line)}
@@ -282,12 +284,18 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:190;op
 .letter-stamp i{display:grid;place-items:center;width:100%;height:100%;background:var(--btn);border:1px solid #FFFCF4}.letter-stamp svg{width:22px;height:22px;fill:#FFFCF4;stroke:none}
 .letter-more{display:flex;align-items:center;margin-left:-12px}.letter-more summary{display:inline-grid;place-items:center;width:44px;height:44px;list-style:none;cursor:pointer;font-size:15px;letter-spacing:1px;border-radius:50%}.letter-more summary::-webkit-details-marker{display:none}.letter-more summary:focus-visible{outline:2px solid var(--btn);outline-offset:-4px}
 .letter-more[open]{display:flex}.letter-more .text-action{min-height:44px;padding:0 8px;font-size:14px;color:#A02F40;white-space:nowrap}
-.letter-open,.letter-close{display:none}
+.letter-bar,.letter-close{display:none}
+.letter-original{display:block;min-height:44px;margin:0 0 0 auto;padding:0;font-size:14px;line-height:44px;color:var(--btn);text-decoration:underline;text-underline-offset:4px}
+.letter-scan{margin:0 0 18px}.letter-scan .btn{min-height:44px}.scan-box{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.scan-box[hidden]{display:none}
+.scan-list{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 12px;padding:0;list-style:none}.scan-list li{position:relative}.scan-list img{display:block;width:72px;height:96px;object-fit:cover;border-radius:3px;box-shadow:0 2px 8px #2B242133}.scan-list button{position:absolute;top:-14px;right:-14px;width:44px;height:44px;border:0;background:none;font-size:0}.scan-list button::after{content:'×';display:grid;place-items:center;width:24px;height:24px;margin:auto;border-radius:50%;background:var(--film);color:var(--film-ink);font-size:16px;line-height:1}
+.scan-note,.scan-status{margin:0 0 12px;font-size:13px;line-height:1.7;color:var(--ink-soft)}.scan-status{margin:12px 0 0;color:var(--btn)}.scan-status:empty{display:none}.scan-actions{display:flex;flex-wrap:wrap;gap:10px}
+.scan-pages{display:grid;gap:16px;margin-bottom:20px}.scan-pages img{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 6px 18px #2B242129}
 @media(max-width:760px){
   .msg{padding:34px 22px 18px}.letter-to,.msg .txt,.letter-from{font-size:26px}
-  .letter-open{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;padding:0 20px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-family:var(--hand);font-size:23px;color:var(--ink-soft);text-align:left}.letter-open svg{flex-shrink:0;width:20px;height:20px;color:var(--btn)}
-  .letter-open[aria-expanded="true"],.msg-form:not(.is-open){display:none}
-  .msg-form{position:relative}.letter-close{display:block;position:absolute;top:10px;right:12px;min-width:44px;min-height:44px;font-size:14px;color:var(--btn)}
+  .letter-bar{display:flex;gap:10px;width:100%}.letter-quick{flex-shrink:0;display:grid;place-items:center;width:60px;height:60px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--btn)}.letter-quick svg{width:24px;height:24px}
+  .letter-open{display:flex;flex:1;min-width:0;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:0 20px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-family:var(--hand);font-size:21px;color:var(--ink-soft);text-align:left}.letter-open span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.letter-open svg{flex-shrink:0;width:20px;height:20px;color:var(--btn)}
+  .letter-bar.is-open,.msg-form:not(.is-open){display:none}
+  .msg-form{position:relative;top:0}.letter-close{display:block;position:absolute;top:10px;right:12px;min-width:44px;min-height:44px;font-size:14px;color:var(--btn)}
 }
 /* On a phone the cover photograph comes first. */
 @media(max-width:760px){
@@ -513,7 +521,8 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:190;op
   <!-- ===== 视图：悄悄话 ===== -->
   <section id="view-messages" aria-label="书信">
     <div class="sec-head"><div><h2>写给彼此。</h2><p class="sub">有些话，适合留在纸上，慢慢读。</p></div></div>
-    <div class="letters-layout"><button type="button" class="letter-open" id="letterOpen" aria-expanded="false" aria-controls="msgForm"><span id="letterOpenText">今天，想对你说……</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4.2-1 10.6-10.6a2 2 0 0 0 0-2.8l-.4-.4a2 2 0 0 0-2.8 0L5 15.8z"/></svg></button><form class="msg-form" id="msgForm"><h3>今天，想对你说。</h3><button type="button" class="text-action letter-close" id="letterClose">收起</button><label for="msgText">写给彼此的一封短信</label><textarea id="msgText" placeholder="今天想起了一个小瞬间…" maxlength="500"></textarea><p class="letter-count"><span id="letterCharCount">0</span> / 500</p><div class="row"><div class="letter-identity" aria-label="当前登录账号的署名"><span>署名</span><strong id="letterSender">登录后自动署名</strong><span id="letterRecipient"></span></div><button class="btn btn-primary send" id="letterSend" type="submit" disabled>留下这封信</button></div><p class="letter-account-note">署名跟随登录账号，写下属于自己的话。</p><p class="letter-status" id="letterStatus" role="status" aria-live="polite"></p></form><div class="msg-list" id="msgList"></div></div>
+    <div class="letters-layout"><div class="letter-bar" id="letterBar"><button type="button" class="letter-open" id="letterOpen" aria-expanded="false" aria-controls="msgForm"><span id="letterOpenText">今天，想对你说……</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4.2-1 10.6-10.6a2 2 0 0 0 0-2.8l-.4-.4a2 2 0 0 0-2.8 0L5 15.8z"/></svg></button><button type="button" class="letter-quick" id="letterScanQuick" aria-label="拍一封手写信"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div><form class="msg-form" id="msgForm"><h3>今天，想对你说。</h3><button type="button" class="text-action letter-close" id="letterClose">收起</button><div class="letter-scan"><button type="button" class="btn btn-ghost btn-sm" id="letterScan">拍一封手写信</button><input type="file" id="letterScanInput" class="file-in" accept="image/jpeg,image/png,image/webp" multiple>
+      <div class="scan-box" id="letterScanBox" hidden><ul class="scan-list" id="letterScanList"></ul><p class="scan-note">原件会和这封信一起保存，只有你们两个能看。用 AI 认字时，照片还会发给 Google；免费版收到的内容，Google 可能会拿去改进产品。</p><div class="scan-actions"><button type="button" class="btn btn-primary btn-sm" id="letterScanRead">用 AI 认字</button><button type="button" class="btn btn-ghost btn-sm" id="letterScanType">自己打字</button></div><p class="scan-status" id="letterScanStatus" role="status"></p></div></div><label for="msgText">写给彼此的一封信</label><textarea id="msgText" placeholder="今天想起了一个小瞬间…" maxlength="2000"></textarea><p class="letter-count"><span id="letterCharCount">0</span> / 2000</p><div class="row"><div class="letter-identity" aria-label="当前登录账号的署名"><span>署名</span><strong id="letterSender">登录后自动署名</strong><span id="letterRecipient"></span></div><button class="btn btn-primary send" id="letterSend" type="submit" disabled>留下这封信</button></div><p class="letter-account-note">署名跟随登录账号，写下属于自己的话。</p><p class="letter-status" id="letterStatus" role="status" aria-live="polite"></p></form><div class="msg-list" id="msgList"></div></div>
   </section>
 </main>
 
@@ -682,6 +691,11 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:190;op
     <div class="field"><label for="placeMerge">其实和另一个地方是同一个？</label><select id="placeMerge"></select></div>
     <div class="modal-foot"><button type="button" class="btn btn-ghost" id="placeCancel">取消</button><button type="submit" class="btn btn-primary">保存</button></div>
   </form></div>
+</div>
+
+<!-- ===== Modal：手写原件 ===== -->
+<div class="modal" id="scanModal" role="dialog" aria-modal="true" aria-labelledby="scanHeading">
+  <div class="modal-box"><h3 id="scanHeading">手写原件</h3><div class="scan-pages" id="scanPages"></div><div class="modal-foot"><button type="button" class="btn btn-ghost" id="scanClose">关闭</button></div></div>
 </div>
 
 <!-- ===== Modal：最近删除 ===== -->
@@ -1279,6 +1293,7 @@ function normalizeState(data){
   });
   data.messages.forEach(function(m){
     if(!m || typeof m.id !== "string" || typeof m.text !== "string" || typeof m.at !== "string") throw new Error("悄悄话格式不正确");
+    if(m.scans !== undefined) m.scans = (Array.isArray(m.scans) ? m.scans : []).filter(function(s){ return s && typeof s.id === "string"; });
   });
   delete data.assets;delete data.backupVersion;
   return data;
@@ -1614,7 +1629,7 @@ async function exportBackup(){
   var button=document.getElementById('btnExport'),status=document.getElementById('backupStatus');if(button.disabled)return;button.disabled=true;readyBackup=null;document.getElementById('backupSave').hidden=true;
   try{
     var data=sharedState();data.backupVersion=3;delete data.trash;
-    var list=[];data.dates.forEach(function(d){recordMedia(d).forEach(function(m){if(!m.src)list.push(m);});});
+    var list=[];data.dates.forEach(function(d){recordMedia(d).forEach(function(m){if(!m.src)list.push(m);});});list=list.concat(allScans(data));
     var text=JSON.stringify(data),parts=[text.slice(0,-1)+',"assets":{'];
     for(var i=0;i<list.length;i++){
       var m=list[i];status.textContent='正在打包 '+(i+1)+' / '+list.length+'，请不要关掉网页…';
@@ -1648,6 +1663,7 @@ async function importBackup(file){
       }
       d.media=items;d.photos=[];
     }
+    allScans(next).forEach(function(s){var stored=mapping.get(s.id);if(stored)s.localKey=stored.key;});
     /* A backup may be older than the cloud: without a base, what it lacks is never read as deleted. */
     try{localStorage.removeItem(BASE_KEY);}catch(e){}
     backend.ready=false;backend.dirty=false;persistBackend();state=next;state.config.sync={on:false,onboarded:true};if(!persistConfigOnly()){state=previous;throw Error('本机内容无法保存');}
@@ -1841,7 +1857,15 @@ async function prepareCloudDocument(client,snapshot){
     if(m.previewCloud&&(m.previewCloud.project!==backend.url||m.previewCloud.space!==backend.space))delete m.previewCloud;
     delete m.src;if(work){rememberUploaded(d.id,m);persistConfigOnly();transfer.done++;renderCloudUI();}
     }catch(e){throw Error(String(e&&e.message||e)+'（'+(m.name||m.id)+(size?' · '+(size/1048576).toFixed(1)+'MB':'')+' · '+stage+'）');}
-  }d.media=media;d.photos=[];}return snapshot;
+  }d.media=media;d.photos=[];}
+  /* Handwritten pages normally go up with their letter; only a restored backup in a new space sends them here. */
+  for(var letter of snapshot.messages||[])for(var page of letter.scans||[]){
+    if(!page.localKey||page.cloud&&page.cloud.project===backend.url&&page.cloud.space===backend.space)continue;
+    var paper=await assetStore('readonly',page.localKey);if(!paper)continue;
+    page.cloud={path:await uploadMediaBlob(client,{id:page.id,name:'手写信'},paper),project:backend.url,space:backend.space};
+    state.messages.forEach(function(m){(m.scans||[]).forEach(function(s){if(s.id===page.id)s.cloud=page.cloud;});});
+  }
+  return snapshot;
 }
 async function cloudPush(){
   if(cloudBusy||!backend.ready||!backend.space||!backend.dirty)return false;
@@ -2771,7 +2795,7 @@ function updateLetterComposer(){
   var label=document.getElementById('letterSender');if(!label)return;
   var identity=currentLetterIdentity();label.textContent=identity?identity.name:'登录后自动署名';
   document.getElementById('letterRecipient').textContent=identity?'写给 '+identity.recipient:'';
-  var send=document.getElementById('letterSend');send.disabled=letterSending||!backend.ready||!identity;send.textContent=letterSending?'正在送出…':'留下这封信';
+  var send=document.getElementById('letterSend');send.disabled=letterSending||(typeof letterReading!=='undefined'&&letterReading)||!backend.ready||!identity;send.textContent=letterSending?'正在送出…':'留下这封信';
   document.getElementById('msgText').disabled=letterSending;document.getElementById('sbLogout').disabled=letterSending;
 }
 function letterWho(message){
@@ -2793,10 +2817,11 @@ function applySentLetter(result,stamp){
 }
 async function sendAuthenticatedLetter(){
   if(letterSending)return;
-  var input=document.getElementById('msgText'),status=document.getElementById('letterStatus'),text=input.value.trim();
+  var input=document.getElementById('msgText'),status=document.getElementById('letterStatus'),withScans=typeof letterScans!=='undefined'&&letterScans.length>0,text=input.value.trim()||(withScans?'这封信是手写的，点开原件看。':'');
+  if(withScans&&letterReading){status.textContent='还在认字，等一下再寄出。';return;}
   if(!text){status.textContent='先写点内容再送出吧。';input.focus();return;}
-  if(text.length>500){status.textContent='这封信最多500字。';return;}
-  letterSending=true;updateLetterComposer();status.textContent='正在确认署名，送出这封信…';
+  if(text.length>2000){status.textContent='这封信最多2000字。';return;}
+  letterSending=true;updateLetterComposer();if(withScans)renderScans();status.textContent=withScans?'正在送出信和原件…':'正在确认署名，送出这封信…';
   var ownsCloudLock=false,needsSync=false;
   try{
     var client=await getSupabase();
@@ -2807,9 +2832,11 @@ async function sendAuthenticatedLetter(){
     if(!letterAttempt||letterAttempt.user!==backend.user||letterAttempt.text!==text)letterAttempt={id:crypto.randomUUID(),user:backend.user,text:text};
     var stamp=state.meta.updatedAt;
     cloudBusy=true;cloudOperation='letter';ownsCloudLock=true;renderCloudUI();
+    var scans=withScans?await uploadScans(client):[];
     var response=await client.rpc('append_diary_letter',{p_id:backend.space,p_revision:backend.revision,p_message_id:letterAttempt.id,p_text:text});
     if(response.error)throw response.error;
     var saved=applySentLetter(response.data,stamp);needsSync=saved.needsSync;
+    if(scans.length){keepScans(response.data.message.id,scans);needsSync=true;}
     input.value='';document.getElementById('letterCharCount').textContent='0';letterAttempt=null;
     renderMessages();renderHome();status.textContent=saved.localStored?'已送到两人空间，署名是 '+response.data.message.authorName+'。':'信已经送到两人空间。本机存储未完成，请勿重复发送。';
     if(saved.localStored&&typeof openComposer==='function')openComposer(false);
@@ -2822,7 +2849,7 @@ async function sendAuthenticatedLetter(){
     }else status.textContent=backendErrorMessage(e);
   }finally{
     if(ownsCloudLock){cloudBusy=false;cloudOperation='';}
-    letterSending=false;updateLetterComposer();renderCloudUI();if(needsSync)scheduleCloudPush();
+    letterSending=false;updateLetterComposer();if(withScans)renderScans('');renderCloudUI();if(needsSync)scheduleCloudPush();
   }
 }
 
@@ -2830,9 +2857,87 @@ async function sendAuthenticatedLetter(){
 /* On a phone the letters come first and the writing sheet opens on a tap; a draft is kept when it closes. */
 function openComposer(open){
   var form=document.getElementById('msgForm'),button=document.getElementById('letterOpen'),text=document.getElementById('msgText');
-  form.classList.toggle('is-open',open);button.setAttribute('aria-expanded',String(open));
-  document.getElementById('letterOpenText').textContent=text.value.trim()?'接着写这封信……':'今天，想对你说……';
+  form.classList.toggle('is-open',open);document.getElementById('letterBar').classList.toggle('is-open',open);button.setAttribute('aria-expanded',String(open));
+  document.getElementById('letterOpenText').textContent=text.value.trim()||letterScans.length?'接着写这封信……':'今天，想对你说……';
   if(open)text.focus();
+}
+/* ===== 手写信 =====
+   Photos of a paper letter. They stay in memory until the letter is sent, then live beside it in the private
+   space. Reading the words with AI is a separate choice, made for each letter. */
+var letterScans=[],letterReading=false,SCAN_PAGES=4;
+function allScans(data){
+  return (data.messages||[]).reduce(function(list,m){return list.concat(m.scans||[]);},[]);
+}
+async function scanPage(file){
+  var url=URL.createObjectURL(file);
+  try{
+    var img=new Image();img.src=url;await img.decode();
+    var size=previewDimensions(img.naturalWidth,img.naturalHeight,2000),canvas=document.createElement('canvas');canvas.width=size.width;canvas.height=size.height;
+    var pen=canvas.getContext('2d');pen.fillStyle='#fff';pen.fillRect(0,0,size.width,size.height);pen.imageSmoothingQuality='high';pen.drawImage(img,0,0,size.width,size.height);
+    var blob=await new Promise(function(resolve){canvas.toBlob(resolve,'image/jpeg',.82);});canvas.width=canvas.height=0;
+    if(!blob)throw Error('empty');
+    return {id:crypto.randomUUID(),blob:blob,url:URL.createObjectURL(blob),width:size.width,height:size.height};
+  }finally{URL.revokeObjectURL(url);}
+}
+function renderScans(message){
+  var busy=letterReading||letterSending;
+  document.getElementById('letterScanBox').hidden=!letterScans.length;
+  document.getElementById('letterScan').textContent=letterScans.length?'再加一页':'拍一封手写信';
+  document.getElementById('letterScan').disabled=busy||letterScans.length>=SCAN_PAGES;
+  document.getElementById('letterScanRead').disabled=document.getElementById('letterScanType').disabled=busy;
+  document.getElementById('letterScanRead').textContent=letterReading?'正在认字…':'用 AI 认字';
+  document.getElementById('letterScanList').innerHTML=letterScans.map(function(s,i){return '<li><img src="'+esc(s.url)+'" alt="第'+(i+1)+'页"><button type="button" data-scan-remove="'+i+'" aria-label="拿掉第'+(i+1)+'页"'+(busy?' disabled':'')+'>×</button></li>';}).join('');
+  if(message!==undefined)document.getElementById('letterScanStatus').textContent=message;
+}
+async function addScans(files){
+  var bad=0,room=SCAN_PAGES-letterScans.length;
+  for(var file of files.slice(0,room)){try{letterScans.push(await scanPage(file));}catch(e){bad++;}}
+  renderScans(bad?'有 '+bad+' 张照片打不开，换一张试试。':files.length>room?'一封信最多 '+SCAN_PAGES+' 页。':'');
+  if(bad&&!letterScans.length)document.getElementById('letterStatus').textContent='这张照片打不开，换一张试试。';
+}
+async function readScans(){
+  if(letterReading||letterSending||!letterScans.length)return;
+  if(!backend.ready||!sbClient){renderScans('先登录，再用 AI 认字。');return;}
+  letterReading=true;updateLetterComposer();renderScans('正在认字，大约要十几秒…');var message='';
+  try{
+    var session=await sbClient.auth.getSession(),token=session.data.session&&session.data.session.access_token;if(!token)throw Error('先重新登录，再用 AI 认字。');
+    var pages=[];for(var s of letterScans)pages.push({mime:'image/jpeg',data:String(await blobDataURL(s.blob)).split(',')[1]});
+    var response=await fetch(backend.url+'/functions/v1/place-names',{method:'POST',headers:{'Content-Type':'application/json','apikey':backend.key,'Authorization':'Bearer '+token},body:JSON.stringify({letter:pages}),cache:'no-store'});
+    var data=await response.json().catch(function(){return {};});
+    if(!response.ok)throw Error(data.error||'AI 助手暂时没有回应。');
+    var input=document.getElementById('msgText'),found=String(data.text||'').trim(),before=input.value.trim(),whole=(before?before+'\n':'')+found;
+    if(!found)message='没有认出字。可以拍清楚一点再试，或者自己打字。';
+    else{input.value=whole.slice(0,2000);document.getElementById('letterCharCount').textContent=String(input.value.length);message='认好了，读一遍再寄出。看不清的字会写成 □。'+(whole.length>2000?'超过 2000 字的部分没有放进来。':'');}
+  }catch(e){message=(networkError(e.message)?'网络不通，没有认成。':e.message)+' 也可以自己打字，原件照样会保存。';}
+  letterReading=false;updateLetterComposer();renderScans(message);
+}
+/* The photos go up first, so a letter never points at a page that is not there. A retry skips finished pages. */
+async function uploadScans(client){
+  for(var s of letterScans)if(!s.path)s.path=await uploadMediaBlob(client,{id:s.id,name:'手写信'},s.blob);
+  return letterScans.map(function(s){return {id:s.id,width:s.width,height:s.height,size:s.blob.size,cloud:{path:s.path,project:backend.url,space:backend.space}};});
+}
+function keepScans(messageId,scans){
+  var m=state.messages.find(function(x){return x.id===messageId;});if(!m)return;
+  m.scans=scans;save();
+  letterScans.forEach(function(s){URL.revokeObjectURL(s.url);});letterScans=[];
+}
+async function openScans(messageId){
+  var m=state.messages.find(function(x){return x.id===messageId;}),box=document.getElementById('scanPages');if(!m||!m.scans)return;
+  box.innerHTML='<p>正在打开原件…</p>';document.getElementById('scanModal').classList.add('open');
+  var pages=[];
+  for(var s of m.scans){
+    var blob=s.localKey?await assetStore('readonly',s.localKey).catch(function(){return null;}):null,url=blob?URL.createObjectURL(blob):'';
+    if(!url&&s.cloud&&sbClient){try{var r=await sbClient.storage.from('diary-media').createSignedUrl(s.cloud.path,3600);url=r.data&&r.data.signedUrl||'';}catch(e){}}
+    pages.push(url);
+  }
+  box.innerHTML=pages.map(function(url,i){return url?'<img src="'+esc(url)+'" alt="手写信第'+(i+1)+'页">':'<p>第 '+(i+1)+' 页现在打不开，连上网再试。</p>';}).join('');
+}
+/* A letter that brings its own greeting or signature keeps it, instead of getting a second one. */
+function letterParts(text,to,name){
+  var lines=String(text).split('\n'),greeting=to+'：',first=lines[0].trim();
+  if(lines.length>1&&first.length<=12&&/[:：,，]$/.test(first)){greeting=first;lines.shift();}
+  if(lines.length>1&&lines[lines.length-1].trim()===name)lines.pop();
+  return {to:greeting,body:lines.join('\n').trim()};
 }
 /* Old letters only carry a day, so no hour is made up for them. */
 function letterTime(at){
@@ -2845,9 +2950,10 @@ function renderMessages(){
   var root=document.getElementById('msgList'),c=state.config;updateLetterComposer();
   if(!state.messages.length){root.innerHTML='<div class="empty">'+icon('letter')+'<div class="t">有句话，想慢慢说给你听。</div><div class="d">从一件小事开始，写下第一封信。</div><button class="btn btn-ghost" id="startLetter">写给你</button></div>';document.getElementById('startLetter').addEventListener('click',function(){openComposer(true);});return;}
   root.innerHTML=state.messages.slice().sort(function(a,b){return String(b.at).localeCompare(String(a.at));}).map(function(m){
-    var mine=letterWho(m)==='my',name=m.authorName||(mine?(c.myName||'我'):(c.herName||'你')),to=mine?(c.herName||'你'):(c.myName||'我');
-    return '<article class="msg '+(mine?'from-my':'from-her')+'"><span class="letter-stamp" aria-hidden="true"><i>'+icon('heart')+'</i></span><p class="letter-to">'+esc(to)+'：</p><p class="txt">'+esc(m.text)+'</p><p class="letter-from">'+esc(name)+'</p><div class="letter-foot"><details class="letter-more"><summary aria-label="这封信的更多操作">···</summary><button type="button" class="text-action" data-mdel="'+esc(m.id)+'">删除这封信</button></details><time datetime="'+esc(m.at)+'">'+(isFresh('messages',m.id)?'<span class="new-mark">新</span>':'')+esc(letterTime(m.at))+'</time></div></article>';
+    var mine=letterWho(m)==='my',name=m.authorName||(mine?(c.myName||'我'):(c.herName||'你')),to=mine?(c.herName||'你'):(c.myName||'我'),parts=letterParts(m.text,to,name);
+    return '<article class="msg '+(mine?'from-my':'from-her')+'"><span class="letter-stamp" aria-hidden="true"><i>'+icon('heart')+'</i></span><p class="letter-to">'+esc(parts.to)+'</p><p class="txt">'+esc(parts.body)+'</p><p class="letter-from">'+esc(name)+'</p>'+(m.scans&&m.scans.length?'<button type="button" class="text-action letter-original" data-scans="'+esc(m.id)+'">看手写原件'+(m.scans.length>1?'（'+m.scans.length+' 页）':'')+'</button>':'')+'<div class="letter-foot"><details class="letter-more"><summary aria-label="这封信的更多操作">···</summary><button type="button" class="text-action" data-mdel="'+esc(m.id)+'">删除这封信</button></details><time datetime="'+esc(m.at)+'">'+(isFresh('messages',m.id)?'<span class="new-mark">新</span>':'')+esc(letterTime(m.at))+'</time></div></article>';
   }).join('');
+  root.querySelectorAll('[data-scans]').forEach(function(b){b.addEventListener('click',function(){openScans(b.dataset.scans);});});
   root.querySelectorAll('[data-mdel]').forEach(function(b){b.addEventListener('click',function(){if(!window.confirm('删除这封信吗？30 天内可以在设置的「最近删除」里找回。'))return;var gone=state.messages.find(function(m){return m.id===b.dataset.mdel;});if(gone)putInTrash('message',gone);state.messages=state.messages.filter(function(m){return m.id!==b.dataset.mdel;});if(!save())return;renderMessages();renderHome();toast('这封信已删除',{label:'撤销',run:function(){undoDelete('message',b.dataset.mdel);}});});});
 }
 
@@ -3084,7 +3190,7 @@ async function shrinkPhoto(file){
   }catch(e){return file;}finally{URL.revokeObjectURL(url);}
 }
 function storageReport(files,now){
-  var known=JSON.stringify([state.dates,state.trash||[]]),bySize=new Map(),r={used:0,spare:[],spareBytes:0,large:[],saving:0};
+  var known=JSON.stringify([state.dates,state.trash||[],state.messages||[]]),bySize=new Map(),r={used:0,spare:[],spareBytes:0,large:[],saving:0};
   files.forEach(function(f){
     var path=backend.space+'/'+f.name;r.used+=f.size;bySize.set(path,f.size);
     if(known.indexOf(JSON.stringify(path))<0&&now-f.created>7*864e5){r.spare.push(path);r.spareBytes+=f.size;}
@@ -3392,6 +3498,13 @@ document.getElementById('tabNewDate').addEventListener('click',function(){openDa
 document.getElementById('dateFilterToggle').addEventListener('click',function(){var row=this.closest('.collection-row'),open=!row.classList.contains('filters-open');row.classList.toggle('filters-open',open);this.setAttribute('aria-expanded',String(open));if(open)document.getElementById('dateSearch').focus();});
 document.getElementById('allMemories').addEventListener('click',function(){favoritesOnly=false;renderDates();});
 document.getElementById('favoriteMemories').addEventListener('click',function(){favoritesOnly=true;renderDates();});
+document.getElementById('letterScan').addEventListener('click',function(){document.getElementById('letterScanInput').click();});
+document.getElementById('letterScanQuick').addEventListener('click',function(){document.getElementById('letterScanInput').click();});
+document.getElementById('letterScanInput').addEventListener('change',function(e){var files=Array.from(e.target.files||[]);e.target.value='';if(!files.length)return;addScans(files).then(function(){openComposer(true);document.activeElement.blur();});});
+document.getElementById('letterScanRead').addEventListener('click',readScans);
+document.getElementById('letterScanType').addEventListener('click',function(){document.getElementById('msgText').focus();});
+document.getElementById('letterScanList').addEventListener('click',function(e){var b=e.target.closest('[data-scan-remove]');if(!b)return;URL.revokeObjectURL(letterScans.splice(Number(b.dataset.scanRemove),1)[0].url);renderScans('');});
+document.getElementById('scanClose').addEventListener('click',function(){document.getElementById('scanModal').classList.remove('open');});
 document.getElementById('letterOpen').addEventListener('click',function(){openComposer(true);});
 document.getElementById('letterClose').addEventListener('click',function(){openComposer(false);document.getElementById('letterOpen').focus();});
 document.getElementById('msgText').addEventListener('input',function(){document.getElementById('letterCharCount').textContent=String(this.value.length);});

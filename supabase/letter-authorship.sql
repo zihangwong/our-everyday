@@ -1,4 +1,5 @@
 -- New letters are signed by the authenticated member, never a client-selected name.
+-- Up to 2000 characters, so a handwritten page fits.
 -- Existing journal/backup writes remain compatible; historical letters are not relabeled.
 begin;
 create or replace function public.append_diary_letter(
@@ -9,7 +10,7 @@ declare current_state public.diary_state; owner uuid; sender text; sender_name t
   letter jsonb; existing jsonb; letters jsonb; next_document jsonb; stamp text; next_revision bigint;
 begin
   if auth.uid() is null or not public.is_diary_member(p_id) then raise exception 'SPACE_FORBIDDEN'; end if;
-  if p_message_id is null or p_text is null or length(btrim(p_text))=0 or length(p_text)>500 then raise exception 'INVALID_LETTER'; end if;
+  if p_message_id is null or p_text is null or length(btrim(p_text))=0 or length(p_text)>2000 then raise exception 'INVALID_LETTER'; end if;
   select * into current_state from public.diary_state where diary_id=p_id for update;
   if not found or current_state.document is null then raise exception 'DIARY_NOT_READY'; end if;
   letters=coalesce(current_state.document->'messages','[]'::jsonb);

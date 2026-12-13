@@ -90,14 +90,14 @@ test('anniversaries keep the meeting and relationship dates separate, including 
 
 test('imported binary assets use fresh local keys and never overwrite an existing asset before commit',async()=>{
   const stored=new Map([['old-key',new Blob(['old'],{type:'image/jpeg'})]]);
-  const h=base(['normalizeState','validateMediaFile','recordMedia','cleanMedia','importBackup'],{fetch,DEFAULT_STATE:{config:{sync:{}}},hydrateMedia:async()=>{},assetStore:async(mode,key,blob)=>{if(blob===null)stored.delete(key);else stored.set(key,blob);}});
+  const h=base(['normalizeState','validateMediaFile','recordMedia','cleanMedia','allScans','importBackup'],{fetch,DEFAULT_STATE:{config:{sync:{}}},hydrateMedia:async()=>{},assetStore:async(mode,key,blob)=>{if(blob===null)stored.delete(key);else stored.set(key,blob);}});
   const data={config:{},dates:[{id:'d1',date:'2026-11-08',title:'回忆',media:[{id:'asset',kind:'image',localKey:'old-key',caption:'独立caption'}]}],assets:{asset:'data:image/jpeg;base64,bmV3'}};
   await h.importBackup({text:async()=>JSON.stringify(data)});
   const media=h.state.dates[0].media[0];assert.notEqual(media.localKey,'old-key');assert.equal(await stored.get('old-key').text(),'old');assert.equal(await stored.get(media.localKey).text(),'new');assert.equal(h.state.assets,undefined);assert.equal(h.backend.ready,false);
 });
 
 test('a malformed later asset aborts import and removes only newly staged blobs',async()=>{
-  const stored=new Map([['old-key',new Blob(['old'])]]);const h=base(['normalizeState','validateMediaFile','recordMedia','cleanMedia','importBackup'],{fetch,DEFAULT_STATE:{config:{sync:{}}},assetStore:async(mode,key,blob)=>{if(blob===null)stored.delete(key);else stored.set(key,blob);}});
+  const stored=new Map([['old-key',new Blob(['old'])]]);const h=base(['normalizeState','validateMediaFile','recordMedia','cleanMedia','allScans','importBackup'],{fetch,DEFAULT_STATE:{config:{sync:{}}},assetStore:async(mode,key,blob)=>{if(blob===null)stored.delete(key);else stored.set(key,blob);}});
   const original=h.state,data={config:{},dates:[],assets:{one:'data:image/jpeg;base64,bmV3',two:'not an asset'}};
   await assert.rejects(()=>h.importBackup({text:async()=>JSON.stringify(data)}),/格式/);assert.equal(h.state,original);assert.deepEqual([...stored.keys()],['old-key']);
 });
@@ -136,7 +136,7 @@ test('a tampered resumable location never receives the login token',async()=>{
 
 test('a legacy backup larger than localStorage becomes 63 lossless binary assets before metadata commits',async()=>{
   const stored=new Map(),payload=Buffer.alloc(96000,65),src='data:image/jpeg;base64,'+payload.toString('base64');let metadataBytes;
-  const h=base(['normalizeState','validateMediaFile','recordMedia','cleanMedia','importBackup'],{fetch,DEFAULT_STATE:{config:{togetherDate:'2026-11-08',sync:{}}},hydrateMedia:async()=>{},assetStore:async(mode,key,blob)=>{if(blob===null)stored.delete(key);else stored.set(key,blob);},persistConfigOnly(){metadataBytes=JSON.stringify(h.state).length;return metadataBytes<5*1024*1024;}});
+  const h=base(['normalizeState','validateMediaFile','recordMedia','cleanMedia','allScans','importBackup'],{fetch,DEFAULT_STATE:{config:{togetherDate:'2026-11-08',sync:{}}},hydrateMedia:async()=>{},assetStore:async(mode,key,blob)=>{if(blob===null)stored.delete(key);else stored.set(key,blob);},persistConfigOnly(){metadataBytes=JSON.stringify(h.state).length;return metadataBytes<5*1024*1024;}});
   const data={config:{meetDate:'2026-10-05'},dates:Array.from({length:9},(_,i)=>({id:'legacy'+i,date:'2026-11-08',title:'回忆',photos:Array(7).fill(src)})),messages:[],proposals:[{id:'p1',title:'历史计划'}]};
   assert.ok(JSON.stringify(data).length>5*1024*1024);await h.importBackup({text:async()=>JSON.stringify(data)});
   assert.equal(stored.size,63);assert.equal(h.state.dates.flatMap(d=>d.media).length,63);assert.ok(h.state.dates.every(d=>d.photos.length===0));assert.ok(metadataBytes<50000);
@@ -145,7 +145,7 @@ test('a legacy backup larger than localStorage becomes 63 lossless binary assets
 });
 
 test('legacy conversion rolls back staged files when the metadata write fails',async()=>{
-  const stored=new Map([['original',new Blob(['keep'])]]);const h=base(['normalizeState','validateMediaFile','recordMedia','cleanMedia','importBackup'],{fetch,DEFAULT_STATE:{config:{sync:{}}},persistConfigOnly:()=>false,assetStore:async(mode,key,blob)=>{if(blob===null)stored.delete(key);else stored.set(key,blob);}}),original=h.state;
+  const stored=new Map([['original',new Blob(['keep'])]]);const h=base(['normalizeState','validateMediaFile','recordMedia','cleanMedia','allScans','importBackup'],{fetch,DEFAULT_STATE:{config:{sync:{}}},persistConfigOnly:()=>false,assetStore:async(mode,key,blob)=>{if(blob===null)stored.delete(key);else stored.set(key,blob);}}),original=h.state;
   const data={config:{},dates:[{id:'old',date:'2026-11-08',title:'回忆',photos:['data:image/jpeg;base64,bmV3']}],messages:[]};
   await assert.rejects(()=>h.importBackup({text:async()=>JSON.stringify(data)}),/无法保存/);assert.equal(h.state,original);assert.deepEqual([...stored.keys()],['original']);
 });

@@ -42,7 +42,7 @@ test('PostgreSQL signs letters from Auth, preserves legacy records, and handles 
     await assert.rejects(()=>send(1,3,partnerId,'来自她'),/LETTER_ID_CONFLICT/);
   });
   await t.test('stale, missing-revision, invalid and unrelated requests cannot change the diary',async()=>{
-    const id='10000000-0000-4000-8000-000000000003';await assert.rejects(()=>send(2,1,id,'stale'),/DIARY_CONFLICT/);await assert.rejects(()=>send(2,null,id,'missing'),/DIARY_CONFLICT/);await assert.rejects(()=>send(3,3,id,'outsider'),/SPACE_FORBIDDEN/);await assert.rejects(()=>send(2,3,id,''),/INVALID_LETTER/);await assert.rejects(()=>send(2,3,id,'x'.repeat(501)),/INVALID_LETTER/);
+    const id='10000000-0000-4000-8000-000000000003';await assert.rejects(()=>send(2,1,id,'stale'),/DIARY_CONFLICT/);await assert.rejects(()=>send(2,null,id,'missing'),/DIARY_CONFLICT/);await assert.rejects(()=>send(3,3,id,'outsider'),/SPACE_FORBIDDEN/);await assert.rejects(()=>send(2,3,id,''),/INVALID_LETTER/);await assert.rejects(()=>send(2,3,id,'x'.repeat(2001)),/INVALID_LETTER/);
     await db.exec('set role anon');await assert.rejects(()=>db.query('select public.append_diary_letter($1,3,$2,$3)',[diary.id,id,'anon']),/permission denied/);await db.exec('reset role');assert.equal((await db.query('select revision from public.diary_state')).rows[0].revision,3);
   });await db.close();
 });

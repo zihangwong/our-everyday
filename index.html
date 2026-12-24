@@ -357,6 +357,31 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:190;op
 .place-filter{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:4px 6px 4px 18px;width:fit-content;max-width:100%;border:1px solid var(--btn);border-radius:999px;background:var(--paper);font-size:15px}.place-filter[hidden]{display:none}.place-filter strong{color:var(--btn);overflow-wrap:anywhere}.place-filter button{min-height:44px;padding:0 14px;color:var(--btn);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 #placeForm .field{display:block;margin:0 0 20px}#placeForm label{display:block;margin-bottom:8px;font-size:14px;color:var(--ink-soft)}#placeForm input,#placeForm select{display:block;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:16px}#placeForm input:focus-visible,#placeForm select:focus-visible{outline:2px solid var(--btn);outline-offset:1px}
 .place-spellings{margin:0 0 20px}.place-note{margin:0 0 8px;font-size:14px;color:var(--ink-soft)}.place-alias{display:inline-flex;align-items:center;gap:6px;margin:0 10px 8px 0;padding-left:14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:15px}.place-alias button{min-height:44px;padding:0 14px;color:var(--btn);font-size:14px}
+/* Photo map of the places they went. */
+.map-card{position:relative;height:clamp(420px,66vh,640px);height:clamp(420px,66dvh,640px);margin-bottom:18px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#F7F0E6;isolation:isolate}.map-card[hidden]{display:none}.map-card.is-off{height:auto;min-height:0}.map-card.is-off .map-stage{display:none}.map-card.is-off .map-note{position:static;transform:none;width:auto;max-width:none;padding:16px 18px;border-radius:0;background:none;color:var(--ink-soft)}
+.map-stage{position:absolute!important;inset:0;font-family:var(--sans)}
+.map-pin{display:block;position:relative;width:64px;height:74px;padding:0;border:0;background:none;box-shadow:none!important;cursor:pointer;z-index:1}.map-pin:hover,.map-pin:focus-visible{z-index:5}.map-pin::before{display:none!important}
+.map-face{position:absolute;left:0;top:0;display:grid;place-items:center;width:64px;height:64px;border:4px solid #FFFDF8;border-radius:50%;background:var(--btn);color:#FFFDF8;overflow:hidden;box-shadow:0 5px 14px #2B242147;transition:transform .2s}.map-face img{width:100%;height:100%;object-fit:cover}.map-face svg{width:26px;height:26px}
+.map-pin:not(.is-many)::after{content:'';position:absolute;left:26px;top:60px;width:12px;height:12px;background:#FFFDF8;transform:rotate(45deg);border-radius:0 0 3px 0;z-index:-1;box-shadow:3px 3px 6px #2B242126}
+.map-pin:hover .map-face:not(.back){transform:scale(1.07)}.map-pin:focus-visible{outline:none}.map-pin:focus-visible .map-face:not(.back){outline:3px solid var(--btn);outline-offset:2px}
+.map-face.back{box-shadow:0 3px 8px #2B242133}.map-face.b0{transform:translate(9px,-5px) rotate(8deg)}.map-face.b1{transform:translate(-9px,-4px) rotate(-8deg)}
+.map-pin.is-rough .map-face{border-style:dashed;border-color:var(--btn)}
+.map-pin b{position:absolute;right:-6px;top:-5px;min-width:24px;height:24px;padding:0 6px;border:2px solid #FFFDF8;border-radius:12px;background:var(--btn);color:#FFFDF8;font:600 13px/20px var(--sans);text-align:center}
+.map-card .maplibregl-ctrl-attrib{font:12px/20px var(--sans);color:var(--ink-soft)}
+.map-name{font-family:var(--sans);position:absolute;left:50%;top:76px;transform:translateX(-50%);max-width:132px;padding:1px 8px;border-radius:999px;background:#FFFDF8E6;color:var(--ink);font-size:13px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map-all{position:absolute;left:14px;top:14px;z-index:6;min-height:44px;padding:0 18px;border-radius:999px;background:#FFFDF8;color:var(--btn);font-size:14px;box-shadow:0 3px 12px #2B24212E}.map-all[hidden]{display:none}
+.map-note{position:absolute;left:50%;top:68px;z-index:6;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);margin:0;padding:9px 18px;border-radius:999px;background:var(--film);color:var(--film-ink);font-size:14px;line-height:1.5;text-align:center}.map-note[hidden]{display:none}
+.map-sheet{position:absolute;left:14px;right:14px;bottom:14px;z-index:8;max-width:440px;max-height:calc(100% - 28px);overflow:auto;padding:18px;border-radius:16px;background:#FFFDF8;box-shadow:0 10px 30px #2B24213D}.map-sheet[hidden]{display:none}.map-sheet h3{margin:0 44px 4px 0;font-family:var(--serif);font-size:20px;font-weight:600;overflow-wrap:anywhere}.map-meta{margin:0;font-size:14px;color:var(--ink-soft)}.map-meta.is-rough{color:var(--btn)}
+.map-close{position:absolute;top:8px;right:8px;width:44px;height:44px;font-size:24px;line-height:1;color:var(--ink-soft)}
+.map-photos{display:flex;gap:8px;margin:14px -18px 0;padding:0 18px 4px;overflow-x:auto;scrollbar-width:none}.map-photos button{flex:0 0 auto;width:88px;height:108px;padding:0;border-radius:10px;overflow:hidden}.map-photos img{display:block;width:100%;height:100%;object-fit:cover}
+.map-actions,.map-ask div,.map-aim-bar div{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}.map-card .btn{min-height:44px}
+.map-list{display:grid;margin-top:8px}.map-list button{display:flex;justify-content:space-between;gap:14px;min-height:48px;align-items:center;border-top:1px solid var(--line);text-align:left;font-size:16px}.map-list span{flex-shrink:0;font-size:14px;color:var(--ink-soft)}
+.map-ask{position:absolute;inset:auto 14px 14px;z-index:9;max-width:480px;max-height:calc(100% - 28px);overflow:auto;padding:20px;border-radius:16px;background:#FFFDF8;box-shadow:0 10px 30px #2B24213D}.map-ask[hidden]{display:none}.map-ask h3{margin:0 0 12px;font-family:var(--serif);font-size:20px;font-weight:600}.map-ask label{display:block;margin-bottom:8px;font-size:14px;color:var(--ink-soft)}.map-ask input{display:block;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:16px}.map-ask input:focus-visible{outline:2px solid var(--btn);outline-offset:1px}.map-ask p{margin:12px 0 0;font-size:13px;line-height:1.7;color:var(--ink-soft)}
+.map-aim{position:absolute;inset:0;z-index:7;pointer-events:none}.map-aim[hidden]{display:none}.map-cross{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-41px 0 0 -17px;border:5px solid #FFFDF8;border-radius:50% 50% 50% 0;background:var(--btn);transform:rotate(-45deg);box-shadow:0 5px 14px #2B24214D}
+.map-aim-bar{position:absolute;left:14px;right:14px;bottom:14px;max-width:440px;padding:16px 18px;border-radius:16px;background:#FFFDF8;box-shadow:0 10px 30px #2B24213D;pointer-events:auto}.map-aim-bar p{margin:0;font-size:15px;overflow-wrap:anywhere}.map-aim-bar .text-action,.map-left .text-action{min-height:44px;padding:0 6px;font-size:14px;color:var(--btn);text-decoration:underline;text-underline-offset:4px}.map-aim-bar .text-action[hidden]{display:none}
+.map-left{margin-bottom:26px;font-size:14px;color:var(--ink-soft)}.map-left[hidden]{display:none}.map-left p{margin:0 0 10px}.map-left div{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.map-chip{min-height:44px;padding:0 16px;border:1px dashed var(--btn);border-radius:999px;background:var(--paper);color:var(--ink);font-size:15px;max-width:100%;overflow-wrap:anywhere}
+.map-card .maplibregl-ctrl-group{border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #2B24212E}.map-card .maplibregl-ctrl-group button{width:44px;height:44px;border-radius:0}.map-card .maplibregl-ctrl-group button::before{display:none}
+@media(max-width:760px){.map-card{height:clamp(400px,62vh,600px);height:clamp(400px,62dvh,600px)}.map-card .maplibregl-ctrl-top-right{display:none}}
 /* Choosing between two versions of the same words. */
 .conflict-where{margin:6px 0 18px;color:var(--ink-soft);font-size:15px}
 .conflict-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
@@ -493,6 +518,15 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:190;op
         <div class="sub">从熟悉的街角，到第一次抵达的远方。</div>
       </div>
     </div>
+    <div class="map-card" id="mapCard" hidden>
+      <div class="map-stage" id="placeMap" role="region" aria-label="足迹地图"></div>
+      <button type="button" class="map-all" id="mapAll" hidden>看全部</button>
+      <p class="map-note" id="mapNote" role="status" hidden></p>
+      <section class="map-sheet" id="mapSheet" aria-label="这个地方" hidden></section>
+      <div class="map-aim" id="mapAim" hidden><span class="map-cross" aria-hidden="true"></span><div class="map-aim-bar"><p id="mapAimText"></p><div><button type="button" class="btn btn-primary btn-sm" id="mapAimSave">放在这里</button><button type="button" class="btn btn-ghost btn-sm" id="mapAimCancel">取消</button><button type="button" class="text-action" id="mapAimRemove">不放地图上</button></div></div></div>
+      <form class="map-ask" id="mapAsk" hidden><h3>把去过的地方放上地图</h3><label for="mapArea">你们平时在哪一带？</label><input type="text" id="mapArea" maxlength="80" autocomplete="off" placeholder="例如：学校和城市"><p>写了学校或城市，AI 才看得懂你们的简称。地点名字和这一栏会发给 Google 的 Gemini，免费版可能会拿去改进产品；认出的公开地点再到 OpenStreetMap 的地图里查位置。家和宿舍不会自动找。</p><div><button type="submit" class="btn btn-primary btn-sm">开始找</button><button type="button" class="btn btn-ghost btn-sm" id="mapAskCancel">先不用</button></div></form>
+    </div>
+    <div class="map-left" id="mapLeft" hidden></div>
     <div class="place-hints" id="placeHintsBox" hidden></div>
     <div class="place-grid" id="placeGrid"></div>
   </section>
@@ -1338,7 +1372,8 @@ function dayCount(iso){
 function ownValue(map,key){return map&&Object.prototype.hasOwnProperty.call(map,key)?map[key]:undefined;}
 /* ===== Places =====
    Memories keep what was typed. Spellings meet through a key without case, spaces, accents or punctuation;
-   config.placeBook remembers what the two people decided: same (one place), names (shown name), apart (not the same). */
+   config.placeBook remembers what the two people decided: same (one place), names (shown name), apart (not the same),
+   spots (where it is on the map), area (where they usually are, a hint for the AI). */
 function placeKey(name){
   var text=String(name||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   return text.replace(/[\s\p{P}\p{S}]+/gu,'')||text.trim();
@@ -1346,7 +1381,7 @@ function placeKey(name){
 function placeBook(){
   var book=state.config.placeBook;
   if(!book||typeof book!=='object')book=state.config.placeBook={};
-  ['same','names','apart'].forEach(function(k){if(!book[k]||typeof book[k]!=='object')book[k]={};});
+  ['same','names','apart','spots'].forEach(function(k){if(!book[k]||typeof book[k]!=='object')book[k]={};});
   return book;
 }
 function resolvePlaceKey(key){
@@ -1391,6 +1426,9 @@ function mergePlaces(from,to){
   delete book.same[to];book.same[from]=to;delete book.apart[placePair(from,to)];
   if(!ownValue(book.names,to)&&ownValue(book.names,from))book.names[to]=book.names[from];
   delete book.names[from];
+  var moved=ownValue(book.spots,from),kept=ownValue(book.spots,to);
+  if(moved&&!moved.none&&(!kept||kept.none||moved.by==='hand'&&kept.by!=='hand'))book.spots[to]=moved;
+  delete book.spots[from];
 }
 function splitPlace(key){
   var book=placeBook(),target=ownValue(book.same,key);if(!target)return;
@@ -1406,6 +1444,8 @@ function renamePlace(key,name){
     else book.same[next]=key;
   }
   book.names[key]=name;
+  /* A clearer name deserves a new look; a position set by hand stays. */
+  var spot=ownValue(book.spots,key);if(spot&&spot.by!=='hand')delete book.spots[key];
 }
 function editDistance(a,b){
   var row=Array.from({length:b.length+1},function(_,i){return i;});
@@ -1450,6 +1490,204 @@ async function askPlaceHelper(){
     placeHelperOff=false;renderPlaces();
   }catch(e){}
 }
+/* ===== 足迹地图 =====
+   Photo pins on a quiet map. The AI on the couple's own Supabase works out what a typed name means and looks its
+   position up once; the answer is kept in placeBook.spots, so a place is never asked about twice. */
+var MAP_LIB='https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.',placeMap=null,mapLoading=null,mapPins=new Map(),mapAiming='',mapSearching=false,mapTouched=false,mapAskOpen=false,mapMessage='',mapSpotsShown='';
+function placeSpot(key){
+  var s=ownValue(placeBook().spots,key);
+  return s&&!s.none&&Number.isFinite(s.lat)&&Number.isFinite(s.lng)&&Math.abs(s.lat)<=85&&Math.abs(s.lng)<=180?s:null;
+}
+/* Pins that would cover each other share one, led by the place they went to most. */
+function clusterPins(points,reach){
+  var out=[];
+  points.slice().sort(function(a,b){return b.n-a.n||(a.key<b.key?-1:1);}).forEach(function(p){
+    var near=out.find(function(c){return Math.hypot(c.x-p.x,c.y-p.y)<reach;});
+    if(near)near.items.push(p);else out.push({x:p.x,y:p.y,items:[p]});
+  });
+  return out;
+}
+function placePhotos(g){
+  var out=[];
+  g.dates.slice().sort(function(a,b){return a.date<b.date?1:-1;}).forEach(function(d){
+    recordMedia(d).forEach(function(m,i){var url=previewURL(m)||(m.kind==='image'?mediaURL(m):'');if(url)out.push({url:safeMediaURL(url),dateId:d.id,index:i,label:m.caption||d.title,date:d.date});});
+  });
+  return out;
+}
+async function findSpots(again){
+  if(mapSearching)return;
+  if(!backend.ready||!sbClient){mapMessage='登录后，AI 才能帮忙找位置。';renderPlaces();return;}
+  /* Asking again covers misses and rough guesses; the old answer stays until a new one arrives. */
+  function open(key){var s=ownValue(placeBook().spots,key);return !s||!!again&&s.by!=='hand'&&!!(s.none||s.rough);}
+  var todo=placeGroups().filter(function(g){return open(g.key);}).map(function(g){return {key:g.key,ask:g.spellings.reduce(function(text,s){return s===g.name||(text+' / '+s).length>60?text:text+' / '+s;},g.name).slice(0,60)};});
+  if(!todo.length)return;
+  mapSearching=true;mapMessage='';
+  try{
+    for(var i=0;i<todo.length;i+=12){
+      mapMessage='AI 正在找 '+(todo.length-i)+' 个地方…';renderPlaces();
+      var part=todo.slice(i,i+12),session=await sbClient.auth.getSession(),token=session.data.session&&session.data.session.access_token;if(!token)throw Error('先重新登录，再找位置。');
+      var response=await fetch(backend.url+'/functions/v1/place-names',{method:'POST',headers:{'Content-Type':'application/json','apikey':backend.key,'Authorization':'Bearer '+token},body:JSON.stringify({locate:part.map(function(p){return p.ask;}),area:String(placeBook().area||'')}),cache:'no-store'});
+      var data=await response.json().catch(function(){return {};});if(!response.ok||!Array.isArray(data.spots))throw Error(data.error||'AI 助手暂时没有回应。');
+      /* The diary may have synced while waiting: read it again, and never replace what someone placed meanwhile. */
+      var now=placeBook().spots;
+      part.forEach(function(p,j){
+        var s=data.spots[j];if(!s||!open(p.key)||s.none&&placeSpot(p.key))return;
+        now[p.key]=Number.isFinite(s.lat)&&Number.isFinite(s.lng)?{lat:+s.lat.toFixed(5),lng:+s.lng.toFixed(5),label:String(s.label||'').slice(0,80),by:'ai'}:{none:true,by:'ai'};
+        if(s.rough&&!now[p.key].none)now[p.key].rough=true;
+      });
+      if(!save())throw Error('位置没有保存成功。');
+    }
+    mapMessage='';
+  }catch(e){mapMessage=(networkError(e.message)?'网络不通，还没找完。':e.message)+'也可以自己放。';}
+  mapSearching=false;renderPlaces();
+}
+function mapStyle(){
+  var name=['coalesce',['get','name:zh-Hans'],['get','name:zh'],['get','name']],font=['Noto Sans Regular'],halo={'text-color':'#7D6C61','text-halo-color':'#FFFDF8','text-halo-width':1.5};
+  function wide(a,b,c){return ['interpolate',['exponential',1.5],['zoom'],8,a,14,b,18,c];}
+  function road(id,classes,color,width,minzoom){return {id:id,type:'line',source:'map','source-layer':'transportation',minzoom:minzoom||0,filter:['match',['get','class'],classes,true,false],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':color,'line-width':width}};}
+  function area(id,layer,classes,color,opacity){return {id:id,type:'fill',source:'map','source-layer':layer,filter:['match',['get','class'],classes,true,false],paint:{'fill-color':color,'fill-opacity':opacity||1}};}
+  return {version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{map:{type:'vector',url:'https://tiles.openfreemap.org/planet'}},layers:[
+    {id:'land',type:'background',paint:{'background-color':'#F7F0E6'}},
+    area('green','landcover',['wood','grass','farmland'],'#DCE6CB',.75),
+    area('campus','landuse',['university','college','school'],'#F6E8DA'),area('yard','landuse',['cemetery','stadium','pitch','playground'],'#D5E2C0'),
+    {id:'park',type:'fill',source:'map','source-layer':'park',paint:{'fill-color':'#D3E1BC','fill-opacity':.7}},
+    {id:'water',type:'fill',source:'map','source-layer':'water',paint:{'fill-color':'#B9D5DD'}},{id:'river',type:'line',source:'map','source-layer':'waterway',paint:{'line-color':'#B9D5DD','line-width':wide(.5,2,6)}},
+    {id:'building',type:'fill',source:'map','source-layer':'building',minzoom:14.5,paint:{'fill-color':'#EBDFD0','fill-outline-color':'#DFCFBD'}},
+    road('rail',['rail','transit'],'#D8C8B9',wide(.4,1,2.5),11),road('path',['path','track'],'#EADCCB',wide(.3,1,3),15),
+    road('small',['minor','service'],'#FFFFFF',wide(.2,1.6,12),12.5),road('street',['secondary','tertiary'],'#FFFFFF',wide(.5,3.2,18),9.5),
+    road('main-edge',['motorway','trunk','primary'],'#E8C9A6',wide(1.4,5.6,26),6),road('main',['motorway','trunk','primary'],'#FCE6C8',wide(.7,4,22),6),
+    {id:'border',type:'line',source:'map','source-layer':'boundary',filter:['<=',['get','admin_level'],4],paint:{'line-color':'#CDB9A8','line-width':1,'line-dasharray':[3,2]}},
+    {id:'road-name',type:'symbol',source:'map','source-layer':'transportation_name',minzoom:14,layout:{'symbol-placement':'line','text-field':name,'text-font':font,'text-size':12},paint:halo},
+    {id:'poi',type:'symbol',source:'map','source-layer':'poi',minzoom:15.5,filter:['<=',['get','rank'],12],layout:{'text-field':name,'text-font':font,'text-size':12,'text-max-width':8},paint:halo},
+    {id:'place',type:'symbol',source:'map','source-layer':'place',filter:['match',['get','class'],['country','state','city','town','suburb','village'],true,false],layout:{'text-field':name,'text-font':font,'text-size':['match',['get','class'],['country','city'],16,13],'text-max-width':8,'symbol-sort-key':['get','rank']},paint:Object.assign({},halo,{'text-color':'#5F4F46'})}
+  ]};
+}
+function loadMapLibrary(){
+  if(window.maplibregl)return Promise.resolve();
+  if(mapLoading)return mapLoading;
+  mapLoading=new Promise(function(resolve,reject){
+    var css=document.createElement('link');css.rel='stylesheet';css.href=MAP_LIB+'css';css.crossOrigin='anonymous';css.integrity='sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK';document.head.appendChild(css);
+    var js=document.createElement('script');js.src=MAP_LIB+'js';js.crossOrigin='anonymous';js.integrity='sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF';js.onload=resolve;
+    js.onerror=function(){js.remove();css.remove();mapLoading=null;reject(Error('map'));};document.head.appendChild(js);
+  });
+  return mapLoading;
+}
+async function showPlaceMap(){
+  if(!document.getElementById('view-places').classList.contains('active')||!placeGroups().length)return;
+  renderPlaceMap();
+  if(placeMap){placeMap.resize();}
+  else{
+    try{
+      await loadMapLibrary();if(placeMap)return;
+      var map=new maplibregl.Map({container:'placeMap',style:mapStyle(),center:[105,12],zoom:2.5,maxZoom:18,attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,localIdeographFontFamily:"'Noto Sans SC','PingFang SC',sans-serif",locale:{'Map.Title':'足迹地图','NavigationControl.ZoomIn':'放大','NavigationControl.ZoomOut':'缩小','AttributionControl.ToggleAttribution':'地图来源'}});
+      map.touchZoomRotate.disableRotation();map.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-left');map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+      var last=0;map.on('zoom',function(){var t=Date.now();if(t-last>140){last=t;renderPins();}});map.on('moveend',renderPins);
+      map.on('dragstart',function(){mapTouched=true;});map.on('click',function(){closeMapSheet();});
+      placeMap=map;
+    }catch(e){document.getElementById('mapCard').classList.add('is-off');mapMessage='地图现在打不开，下面的清单照常能看。';renderPlaceMap();return;}
+    document.getElementById('mapCard').classList.remove('is-off');
+  }
+  renderPlaceMap();
+  if(placeBook().area!==undefined&&!mapSearching&&!mapMessage)findSpots(false);
+}
+function fitPlaceMap(smooth){
+  var list=placeGroups().map(function(g){return placeSpot(g.key);}).filter(Boolean);if(!placeMap||!list.length)return;
+  var box=new maplibregl.LngLatBounds();list.forEach(function(s){box.extend([s.lng,s.lat]);});
+  placeMap.fitBounds(box,{padding:{top:146,bottom:64,left:62,right:62},maxZoom:15,animate:!!smooth&&!motionReduced(),duration:900});
+}
+function pinElement(items,groups){
+  var lead=groups.find(function(g){return g.key===items[0].key;}),photos=items.slice(0,3).map(function(p){return placePhotos(groups.find(function(g){return g.key===p.key;}))[0];}),many=items.length>1;
+  var el=document.createElement('button');el.type='button';el.className='map-pin'+(many?' is-many':'')+(!many&&placeSpot(lead.key).rough?' is-rough':'');
+  el.setAttribute('aria-label',many?items.length+' 个地方，点开放大':lead.name+'，'+lead.dates.length+' 条回忆');
+  el.innerHTML=(many?photos.slice(1).map(function(p,i){return '<span class="map-face back b'+i+'">'+(p?'<img src="'+p.url+'" alt="" draggable="false">':'')+'</span>';}).join(''):'')+
+    '<span class="map-face">'+(photos[0]?'<img src="'+photos[0].url+'" alt="" draggable="false">':icon('pin'))+'</span>'+(many||lead.dates.length>1?'<b>'+(many?items.length:lead.dates.length)+'</b>':'')+
+    '<span class="map-name">'+esc(many?lead.name+' 等 '+items.length+' 处':lead.name)+'</span>';
+  el.addEventListener('click',function(e){
+    e.stopPropagation();mapTouched=true;if(mapAiming)return;
+    if(!many){var at=placeSpot(lead.key);openMapSheet([lead.key]);placeMap.easeTo({center:[at.lng,at.lat],offset:[0,-placeMap.getContainer().offsetHeight*.2],duration:motionReduced()?0:450});return;}
+    var box=new maplibregl.LngLatBounds();items.forEach(function(p){var s=placeSpot(p.key);if(s)box.extend([s.lng,s.lat]);});
+    var view=placeMap.cameraForBounds(box,{padding:90,maxZoom:17.5});
+    /* Places in the same building never come apart by zooming. */
+    if(!view||view.zoom<placeMap.getZoom()+.4||placeMap.getZoom()>=17)openMapSheet(items.map(function(p){return p.key;}));
+    else placeMap.easeTo({center:view.center,zoom:view.zoom,duration:motionReduced()?0:700});
+  });
+  return el;
+}
+function renderPins(){
+  if(!placeMap)return;
+  var groups=placeGroups(),points=[];
+  groups.forEach(function(g){var s=placeSpot(g.key);if(!s||g.key===mapAiming)return;var p=placeMap.project([s.lng,s.lat]);points.push({key:g.key,n:g.dates.length,x:p.x,y:p.y,lat:s.lat,lng:s.lng});});
+  var keep=new Set();
+  clusterPins(points,62).forEach(function(c){
+    var lead=c.items[0],id=JSON.stringify([lead.lat,lead.lng,c.items.map(function(p){var g=groups.find(function(x){return x.key===p.key;}),photo=placePhotos(g)[0];return [p.key,g.name,p.n,photo?photo.url:'',!!placeSpot(p.key).rough];})]);
+    keep.add(id);if(mapPins.has(id))return;
+    mapPins.set(id,new maplibregl.Marker({element:pinElement(c.items,groups),anchor:'bottom'}).setLngLat([lead.lng,lead.lat]).addTo(placeMap));
+  });
+  mapPins.forEach(function(marker,id){if(!keep.has(id)){marker.remove();mapPins.delete(id);}});
+}
+function closeMapSheet(){document.getElementById('mapSheet').hidden=true;document.getElementById('mapSheet').dataset.keys='';}
+function openMapSheet(keys){
+  var box=document.getElementById('mapSheet'),groups=placeGroups().filter(function(g){return keys.indexOf(g.key)>=0;});if(!groups.length){closeMapSheet();return;}
+  var close='<button type="button" class="map-close" data-map-close aria-label="关闭">×</button>',g=groups[0],spot=placeSpot(g.key);
+  if(groups.length>1)box.innerHTML=close+'<h3>这里有 '+groups.length+' 个地方</h3><div class="map-list">'+groups.map(function(x){return '<button type="button" data-map-open="'+esc(x.key)+'">'+esc(x.name)+'<span>'+x.dates.length+' 条回忆</span></button>';}).join('')+'</div>';
+  else{
+    var photos=placePhotos(g),first=fmtDate(g.first);
+    box.innerHTML=close+'<h3>'+esc(g.name)+'</h3><p class="map-meta">'+g.dates.length+' 条回忆 · 第一次去是 '+first.y+' 年 '+first.m+' 月</p>'+
+      (spot&&spot.rough?'<p class="map-meta is-rough">大概位置，不准就改一下。</p>':'')+
+      (photos.length?'<div class="map-photos">'+photos.slice(0,12).map(function(p){return '<button type="button" data-map-photo="'+esc(p.dateId)+'" data-index="'+p.index+'" aria-label="'+esc(dateText(p.date)+'：'+p.label)+'"><img src="'+p.url+'" alt="" loading="lazy"></button>';}).join('')+'</div>':'')+
+      '<div class="map-actions"><button type="button" class="btn btn-primary btn-sm" data-place="'+esc(g.key)+'">看这里的回忆</button><button type="button" class="btn btn-ghost btn-sm" data-map-move="'+esc(g.key)+'">改位置</button></div>';
+  }
+  box.dataset.keys=JSON.stringify(keys);box.hidden=false;
+}
+function aimPlace(key){
+  var g=placeGroups().find(function(x){return x.key===key;}),spot=placeSpot(key);if(!g||!placeMap)return;
+  mapAiming=key;closeMapSheet();renderPlaceMap();
+  document.getElementById('mapAimText').textContent='拖动地图，把针对准「'+g.name+'」。';document.getElementById('mapAimRemove').hidden=!spot;
+  if(spot)placeMap.jumpTo({center:[spot.lng,spot.lat],zoom:Math.max(15.5,placeMap.getZoom())});
+  document.getElementById('mapCard').scrollIntoView({block:'center',behavior:motionReduced()?'auto':'smooth'});
+}
+function finishAim(spot){
+  var key=mapAiming;mapAiming='';if(spot)placeBook().spots[key]=spot;
+  if(spot)savePlaceBook(spot.none?'已从地图拿掉':'位置记好了');else renderPlaceMap();
+}
+function renderPlaceMap(groups){
+  groups=groups||placeGroups();
+  var book=placeBook(),card=document.getElementById('mapCard'),left=document.getElementById('mapLeft'),note=document.getElementById('mapNote'),missing=groups.filter(function(g){return !placeSpot(g.key);}),placed=groups.length-missing.length,sheet=document.getElementById('mapSheet');
+  if(!groups.some(function(g){return g.key===mapAiming;}))mapAiming='';
+  card.hidden=!groups.length;
+  document.getElementById('mapAsk').hidden=!mapAskOpen&&(book.area!==undefined||placed>0||mapSearching||!!mapAiming||card.classList.contains('is-off'));
+  document.getElementById('mapAim').hidden=!mapAiming;document.getElementById('mapAll').hidden=!placed||!!mapAiming||card.classList.contains('is-off');
+  note.hidden=!mapMessage||!!mapAiming;note.textContent=mapMessage;
+  left.hidden=!groups.length||card.classList.contains('is-off');
+  left.innerHTML=(missing.length&&(placed||book.area!==undefined)&&!mapSearching?'<p>还没放上地图，点一下自己放：</p><div>'+missing.map(function(g){return '<button type="button" class="map-chip" data-map-move="'+esc(g.key)+'">'+esc(g.name)+'</button>';}).join('')+'</div>':'')+
+    '<p class="map-area">'+(book.area?'平时在：'+esc(book.area)+' ':'')+'<button type="button" class="text-action" data-map-area>'+(book.area?'改':'告诉 AI 你们平时在哪一带')+'</button>'+(book.area!==undefined&&!mapSearching&&groups.some(function(g){var s=ownValue(book.spots,g.key);return !s||s.by!=='hand'&&(s.none||s.rough);})?'<button type="button" class="text-action" data-map-again>让 AI 再找一次</button>':'')+'</p>';
+  if(!placeMap)return;
+  var shown=JSON.stringify(groups.map(function(g){var s=placeSpot(g.key);return s?[s.lat,s.lng]:0;}));
+  if(shown!==mapSpotsShown){mapSpotsShown=shown;if(!mapTouched&&!mapAiming)fitPlaceMap(false);}
+  renderPins();
+  if(!sheet.hidden&&sheet.dataset.keys)openMapSheet(JSON.parse(sheet.dataset.keys));
+}
+function initPlaceMap(){
+  var ask=document.getElementById('mapAsk'),area=document.getElementById('mapArea');
+  ask.addEventListener('submit',function(e){
+    e.preventDefault();var book=placeBook(),next=area.value.trim().slice(0,80);
+    book.area=next;mapAskOpen=false;mapTouched=false;if(save())findSpots(true);
+  });
+  document.getElementById('mapAskCancel').addEventListener('click',function(){mapAskOpen=false;ask.hidden=true;});
+  document.getElementById('mapAll').addEventListener('click',function(){mapTouched=false;closeMapSheet();fitPlaceMap(true);});
+  document.getElementById('mapAimCancel').addEventListener('click',function(){finishAim(null);});
+  document.getElementById('mapAimSave').addEventListener('click',function(){var c=placeMap.getCenter();mapTouched=true;finishAim({lat:+c.lat.toFixed(5),lng:+c.lng.toFixed(5),by:'hand'});});
+  document.getElementById('mapAimRemove').addEventListener('click',function(){finishAim({none:true,by:'hand'});});
+  document.getElementById('view-places').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.mapMove)aimPlace(b.dataset.mapMove);
+    else if(b.dataset.mapOpen)openMapSheet([b.dataset.mapOpen]);
+    else if(b.dataset.mapPhoto)openRecall(b.dataset.mapPhoto,Number(b.dataset.index));
+    else if('mapClose' in b.dataset)closeMapSheet();
+    else if('mapAgain' in b.dataset)findSpots(true);
+    else if('mapArea' in b.dataset){mapAskOpen=true;area.value=placeBook().area||'';renderPlaceMap();document.getElementById('mapCard').scrollIntoView({block:'center'});area.focus({preventScroll:true});}
+  });
+}
 function placeButtons(d,className,groups){
   return memoryPlaces(d,groups).map(function(p){return '<button type="button" class="'+className+' place-link" data-place="'+esc(p.key)+'" aria-label="看看在'+esc(p.name)+'的回忆">'+icon('pin')+esc(p.name)+'</button>';}).join('');
 }
@@ -1487,6 +1725,7 @@ function initPlaces(){
     if(target)mergePlaces(tidyPlaceKey,target);else if(g&&name&&name!==g.name)renamePlace(tidyPlaceKey,name);
     document.getElementById('placeModal').classList.remove('open');savePlaceBook(target?'两个地方合在一起了':'地点已保存');
   });
+  initPlaceMap();
   document.getElementById('placeCancel').addEventListener('click',function(){document.getElementById('placeModal').classList.remove('open');});
 }
 function allPhotos(){
@@ -1783,7 +2022,7 @@ function mergeDocuments(base,mine,theirs){
     });
   }
   function entries(b,m,t){return mergeFields(b||null,m||{},t||{},{},[]);}
-  function config(b,m,t){return mergeFields(b,m,t,{placeBook:function(x,y,z){return mergeFields(x||null,y||{},z||{},{same:entries,names:entries,apart:entries},[]);}},[]);}
+  function config(b,m,t){return mergeFields(b,m,t,{placeBook:function(x,y,z){return mergeFields(x||null,y||{},z||{},{same:entries,names:entries,apart:entries,spots:entries},[]);}},[]);}
   var document=mergeFields(base?tidy(base):null,tidy(mine),tidy(theirs),{dates:dates,messages:plainList,proposals:plainList,trash:plainList,config:config},[]);
   return {document:JSON.parse(JSON.stringify(document)),conflicts:conflicts};
 }
@@ -2151,7 +2390,7 @@ function route(){
   if(h!=='gallery'&&document.body.classList.contains('space-is-expanded'))setSpaceExpanded(false);
   var primary = ['dates','timeline','places'].indexOf(h) >= 0 ? 'dates' : h;
   if(h!=='dates'&&placeFilter){placeFilter='';renderDates();}
-  if(h==='places')askPlaceHelper();
+  if(h==='places'){askPlaceHelper();setTimeout(showPlaceMap,0);}
   VIEWS.forEach(function(v){ var section=document.getElementById('view-'+v); if(section) section.classList.toggle('active',v===h); });
   document.querySelectorAll('.nav-link').forEach(function(link){ var active=link.dataset.nav===primary; link.classList.toggle('active',active); if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current'); });
   var archive=document.getElementById('archiveNav'); archive.hidden=primary!=='dates';
@@ -2687,7 +2926,7 @@ function renderPlaces(){
   }).join('');
   if(!groups.length){
     grid.innerHTML='<div class="empty" style="grid-column:1/-1"><div class="t">还没有足迹</div><div class="d">每一条约会里写下的地点，都会出现在这里。</div></div>';
-    return;
+    renderPlaceMap(groups);return;
   }
   grid.innerHTML=groups.map(function(g,i){
     var fp=fmtDate(g.first),also=g.aliases.map(function(a){return a.name;}).join('、');
@@ -2696,6 +2935,7 @@ function renderPlaces(){
       '<span class="cnt"><b>'+g.dates.length+'</b><span>条回忆</span></span></button>'+
       '<button type="button" class="icon-btn place-tidy" data-tidy="'+esc(g.key)+'" aria-label="整理地点：'+esc(g.name)+'">'+icon('edit')+'</button></div>';
   }).join('');
+  renderPlaceMap(groups);
   observeReveal();
 }
 

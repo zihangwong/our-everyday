@@ -11,7 +11,7 @@ const plain=value=>JSON.parse(JSON.stringify(value));
 function helper({user={id:'u1'},member=true,reply={text:'亲爱的小雨：\r\n今天很想你。'},status=200}={}){
   const sent=[],env={SUPABASE_URL:'https://unit.supabase.co',SUPABASE_ANON_KEY:'anon',EMAIL_ENTRY_ORIGINS:'https://our.test',GEMINI_API_KEY:'GEMINI-SECRET'};
   const client={auth:{getUser:async()=>user?{data:{user}}:{error:Error('bad'),data:{user:null}}},from:()=>({select:()=>({eq:()=>({limit:async()=>({data:member?[{diary_id:'d'}]:[]})})})})};
-  const h=vm.createContext({Request,Response,TextEncoder,AbortSignal});vm.runInContext(edge,h);
+  const h=vm.createContext({Request,Response,TextEncoder,AbortSignal,console:{log(){},error(){}}});vm.runInContext(edge,h);
   return {sent,handler:h.createPlaceNamesHandler({createClient:()=>client,env:n=>env[n],fetch:async(url,options)=>{sent.push({url,options});return new Response(JSON.stringify({candidates:[{content:{parts:[{text:typeof reply==='string'?reply:JSON.stringify(reply)}]}}]}),{status});}})};
 }
 const ask=(body,headers={})=>new Request('https://unit.supabase.co/functions/v1/place-names',{method:'POST',headers:{origin:'https://our.test',authorization:'Bearer token',...headers},body:JSON.stringify(body)});

@@ -67,7 +67,7 @@ const edge=(await readFile(new URL('../supabase/functions/place-names/index.ts',
 function helper({user={id:'u1'},member=true,key='GEMINI-SECRET',reply={groups:[[0,1]]},status=200}={}){
   const sent=[];const env={SUPABASE_URL:'https://unit.supabase.co',SUPABASE_ANON_KEY:'anon',EMAIL_ENTRY_ORIGINS:'https://our.test',GEMINI_API_KEY:key};
   const client={auth:{getUser:async()=>user?{data:{user}}:{error:Error('bad'),data:{user:null}}},from:()=>({select:()=>({eq:()=>({limit:async()=>({data:member?[{diary_id:'d'}]:[]})})})})};
-  const h=vm.createContext({Request,Response,TextEncoder,AbortSignal});vm.runInContext(edge,h);
+  const h=vm.createContext({Request,Response,TextEncoder,AbortSignal,console:{log(){},error(){}}});vm.runInContext(edge,h);
   return {sent,handler:h.createPlaceNamesHandler({createClient:()=>client,env:n=>env[n],fetch:async(url,options)=>{sent.push({url,options});return new Response(JSON.stringify({candidates:[{content:{parts:[{text:typeof reply==='string'?reply:JSON.stringify(reply)}]}}]}),{status});}})};
 }
 const ask=(body,headers={})=>new Request('https://unit.supabase.co/functions/v1/place-names',{method:'POST',headers:{origin:'https://our.test','content-type':'application/json',authorization:'Bearer token',...headers},body:JSON.stringify(body)});

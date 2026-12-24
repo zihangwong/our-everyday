@@ -9,7 +9,7 @@ const hit=(name,lat,lng,extra={})=>({geometry:{coordinates:[lng,lat]},properties
 function helper({user={id:'u1'},guess={places:[]},picks={picks:[]},search=()=>[],status=200}={}){
   const gemini=[],photon=[],env={SUPABASE_URL:'https://unit.supabase.co',SUPABASE_ANON_KEY:'anon',EMAIL_ENTRY_ORIGINS:'https://our.test',GEMINI_API_KEY:'GEMINI-SECRET'};
   const client={auth:{getUser:async()=>user?{data:{user}}:{error:Error('bad'),data:{user:null}}},from:()=>({select:()=>({eq:()=>({limit:async()=>({data:[{diary_id:'d'}]})})})})};
-  const h=vm.createContext({Request,Response,TextEncoder,AbortSignal,URL,setTimeout:f=>setTimeout(f,0)});vm.runInContext(edge,h);
+  const h=vm.createContext({Request,Response,TextEncoder,AbortSignal,URL,console:{log(){},error(){}},setTimeout:f=>setTimeout(f,0)});vm.runInContext(edge,h);
   return {gemini,photon,handler:h.createPlaceNamesHandler({createClient:()=>client,env:n=>env[n],fetch:async(url,options)=>{
     if(String(url).startsWith('https://photon.komoot.io/')){photon.push({q:new URL(url).searchParams.get('q'),options});return new Response(JSON.stringify({features:search(new URL(url).searchParams.get('q'))}));}
     gemini.push(options.body);const answer=gemini.length===1?guess:picks;
@@ -40,6 +40,15 @@ test('locating asks for a member, a sensible list and quota',async()=>{
     const h=helper(options);assert.equal((await h.handler(request)).status,status);assert.equal(h.gemini.length+h.photon.length,0);
   }
   assert.equal((await helper({status:429}).handler(ask({locate:['a']}))).status,429);assert.equal((await helper({status:500}).handler(ask({locate:['a']}))).status,502);
+});
+
+test('a refused key is explained to the couple and logged without the key itself',async()=>{
+  const lines=[],h=vm.createContext({Request,Response,TextEncoder,AbortSignal,URL,setTimeout,console:{log:(...a)=>lines.push(a.join(' ')),error:(...a)=>lines.push(a.join(' '))}});vm.runInContext(edge,h);
+  const answer=(status,error)=>new Response(JSON.stringify({error}),{status}),key='AQ.secretsecretsecretsecret';
+  assert.equal((await h.refusal(answer(403,{status:'PERMISSION_DENIED',message:'Consumer '+key+' is suspended'}),key))[0],503);
+  assert.match((await h.refusal(answer(400,{status:'INVALID_ARGUMENT',message:'API key not valid.',details:[{reason:'API_KEY_INVALID'}]}),key))[1],/key/);
+  assert.equal((await h.refusal(answer(429,{}),key))[0],429);assert.match((await h.refusal(answer(503,{}),key))[1],/很忙/);
+  assert.match(lines[0],/403 PERMISSION_DENIED/);assert.doesNotMatch(lines.join(' '),/secret/);
 });
 
 // ----- In the page -----

@@ -48,6 +48,7 @@ test('a refused key is explained to the couple and logged without the key itself
   assert.equal((await h.refusal(answer(403,{status:'PERMISSION_DENIED',message:'Consumer '+key+' is suspended'}),key))[0],503);
   assert.match((await h.refusal(answer(400,{status:'INVALID_ARGUMENT',message:'API key not valid.',details:[{reason:'API_KEY_INVALID'}]}),key))[1],/key/);
   assert.equal((await h.refusal(answer(429,{}),key))[0],429);assert.match((await h.refusal(answer(503,{}),key))[1],/很忙/);
+  assert.match((await h.refusal(answer(402,{status:'RESOURCE_EXHAUSTED',message:'Your prepayment credits are depleted.'}),key))[1],/预付额度/);
   assert.match(lines[0],/403 PERMISSION_DENIED/);assert.doesNotMatch(lines.join(' '),/secret/);
 });
 

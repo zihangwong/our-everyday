@@ -63,6 +63,7 @@ async function refusal(r,key){
   let e={};try{e=(await r.json()).error||{};}catch{}
   const reason=oneLine((e.details||[]).find(d=>d?.reason)?.reason||e.status,60),message=oneLine(String(e.message||'').split(key).join('[key]').replace(/A[IQ][A-Za-z0-9._-]{20,}/g,'[key]'),200);
   console.error('gemini refused',r.status,reason,message);
+  if(r.status===402)return [503,'Gemini 的预付额度用完了，要换成免费项目的 key。'];
   if(r.status===429)return [429,'今天的免费次数用完了，明天再试。'];
   if(r.status===401||r.status===403||/^API_KEY_|api key/i.test(reason+' '+message))return [503,'Gemini 不接受现在这把 key，要换一把新的。'];
   return r.status>=500?[502,'Google 那边现在很忙，过一会儿再试。']:[502,'AI 助手暂时没有回应。'];

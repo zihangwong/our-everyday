@@ -19,11 +19,11 @@ function helper({user={id:'u1'},guess={places:[]},picks={picks:[]},search=()=>[]
 const ask=(body,headers={})=>new Request('https://unit.supabase.co/functions/v1/place-names',{method:'POST',headers:{origin:'https://our.test',authorization:'Bearer token',...headers},body:JSON.stringify(body)});
 test('a typed name becomes a real point: the coordinates come from the map, not from the AI',async()=>{
   const h=helper({guess:{places:[{i:0,kind:'place',search:'Mid Valley Megamall',city:'Kuala Lumpur, Malaysia',lat:3.2,lng:101.6}]},picks:{picks:[{i:0,c:1}]},search:()=>[hit('NALE Mid Valley',3.1176,101.6776),hit('Mid Valley Megamall',3.1177,101.6774,{district:'Bangsar'}),hit('Mid Valley Megamall',3.9,101.1)]});
-  const r=await h.handler(ask({locate:['谷中城'],area:'某大学附近',story:'不该送出去的故事'}));
+  const r=await h.handler(ask({locate:['谷中城'],area:'某大学附近',travel:'巴士到某站',story:'不该送出去的故事'}));
   assert.equal(r.status,200);const {spots}=await r.json();
   assert.equal(spots[0].name,'谷中城');assert.ok(!spots[0].rough);assert.notEqual(spots[0].lat,3.2);
-  assert.match(h.gemini[0],/某大学附近/);assert.doesNotMatch(h.gemini.join(''),/不该送出去|token|u1|SECRET/);
-  assert.deepEqual(h.photon.map(x=>x.q),['Mid Valley Megamall']);assert.doesNotMatch(JSON.stringify(h.photon),/某大学|token|谷中城|SECRET/);
+  assert.match(h.gemini[0],/某大学附近/);assert.match(h.gemini[0],/巴士到某站/);assert.doesNotMatch(h.gemini.join(''),/不该送出去|token|u1|SECRET/);
+  assert.deepEqual(h.photon.map(x=>x.q),['Mid Valley Megamall']);assert.doesNotMatch(JSON.stringify(h.photon),/某大学|某站|token|谷中城|SECRET/);
 });
 test('homes and unclear names are never searched; a place the map lacks is only a rough guess',async()=>{
   const h=helper({guess:{places:[{i:0,kind:'private',search:'My home'},{i:1,kind:'unknown',search:'ZUS Coffee'},{i:2,kind:'place',search:'Secret Garden',city:'KL',lat:3.12,lng:101.65},{i:9,kind:'place',search:'nobody asked',lat:1,lng:1}]}});
@@ -72,9 +72,10 @@ test('merging keeps a position, a hand-set one wins, and a new name is looked up
 test('each place is asked about once, and a pin placed meanwhile is never replaced',async()=>{
   const sent=[],h=page(['findSpots','networkError'],[['A'],['B'],['C']],{mapSearching:false,mapMessage:'',backend:{ready:true,url:'https://x',key:'k'},sbClient:{auth:{getSession:async()=>({data:{session:{access_token:'t'}}})}},save:()=>true,renderPlaces(){},
     fetch:async(u,o)=>{const b=JSON.parse(o.body);sent.push(b);h.placeBook().spots.b={lat:9,lng:9,by:'hand'};return new Response(JSON.stringify({spots:b.locate.map(name=>name==='C'?{name,none:true}:{name,lat:3.123456,lng:101.5,label:'X',rough:true})}));}});
-  await h.findSpots(false);await h.findSpots(false);assert.equal(sent.length,1);assert.deepEqual(Object.keys(sent[0]),['locate','area']);
+  await h.findSpots(false);await h.findSpots(false);assert.equal(sent.length,1);assert.deepEqual(Object.keys(sent[0]),['locate','area','travel']);
   assert.deepEqual(plain(h.placeBook().spots),{b:{lat:9,lng:9,by:'hand'},a:{lat:3.12346,lng:101.5,label:'X',by:'ai',rough:true},c:{none:true,by:'ai'}});
   await h.findSpots(true);assert.deepEqual(sent[1].locate,['C','A']);
+  h.placeBook().spots.a={lat:1,lng:1,by:'ai'};await h.findSpots('all');assert.deepEqual([...sent[2].locate].sort(),['A','C'],'changed hints look again at every AI answer, never at hand-set ones');
   h.fetch=async()=>new Response('{"error":"用完了"}',{status:429});await h.findSpots(true);assert.ok(h.placeSpot('a'),'a failed second look keeps the first answer');assert.match(h.mapMessage,/用完了/);
 });
 test('positions set on two phones are both kept',()=>{assert.match(source,/apart:entries,spots:entries/);});

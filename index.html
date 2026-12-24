@@ -376,7 +376,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:190;op
 .map-photos{display:flex;gap:8px;margin:14px -18px 0;padding:0 18px 4px;overflow-x:auto;scrollbar-width:none}.map-photos button{flex:0 0 auto;width:88px;height:108px;padding:0;border-radius:10px;overflow:hidden}.map-photos img{display:block;width:100%;height:100%;object-fit:cover}
 .map-actions,.map-ask div,.map-aim-bar div{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}.map-card .btn{min-height:44px}
 .map-list{display:grid;margin-top:8px}.map-list button{display:flex;justify-content:space-between;gap:14px;min-height:48px;align-items:center;border-top:1px solid var(--line);text-align:left;font-size:16px}.map-list span{flex-shrink:0;font-size:14px;color:var(--ink-soft)}
-.map-ask{position:absolute;inset:auto 14px 14px;z-index:9;max-width:480px;max-height:calc(100% - 28px);overflow:auto;padding:20px;border-radius:16px;background:#FFFDF8;box-shadow:0 10px 30px #2B24213D}.map-ask[hidden]{display:none}.map-ask h3{margin:0 0 12px;font-family:var(--serif);font-size:20px;font-weight:600}.map-ask label{display:block;margin-bottom:8px;font-size:14px;color:var(--ink-soft)}.map-ask input{display:block;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:16px}.map-ask input:focus-visible{outline:2px solid var(--btn);outline-offset:1px}.map-ask p{margin:12px 0 0;font-size:13px;line-height:1.7;color:var(--ink-soft)}
+.map-ask{position:absolute;inset:auto 14px 14px;z-index:9;max-width:480px;max-height:calc(100% - 28px);overflow:auto;padding:20px;border-radius:16px;background:#FFFDF8;box-shadow:0 10px 30px #2B24213D}.map-ask[hidden]{display:none}.map-ask h3{margin:0 0 12px;font-family:var(--serif);font-size:20px;font-weight:600}.map-ask label{display:block;margin-bottom:8px;font-size:14px;color:var(--ink-soft)}.map-ask input+label{margin-top:14px}.map-ask input{display:block;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:16px}.map-ask input:focus-visible{outline:2px solid var(--btn);outline-offset:1px}.map-ask p{margin:12px 0 0;font-size:13px;line-height:1.7;color:var(--ink-soft)}
 .map-aim{position:absolute;inset:0;z-index:7;pointer-events:none}.map-aim[hidden]{display:none}.map-cross{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-41px 0 0 -17px;border:5px solid #FFFDF8;border-radius:50% 50% 50% 0;background:var(--btn);transform:rotate(-45deg);box-shadow:0 5px 14px #2B24214D}
 .map-aim-bar{position:absolute;left:14px;right:14px;bottom:14px;max-width:440px;padding:16px 18px;border-radius:16px;background:#FFFDF8;box-shadow:0 10px 30px #2B24213D;pointer-events:auto}.map-aim-bar p{margin:0;font-size:15px;overflow-wrap:anywhere}.map-aim-bar .text-action,.map-left .text-action{min-height:44px;padding:0 6px;font-size:14px;color:var(--btn);text-decoration:underline;text-underline-offset:4px}.map-aim-bar .text-action[hidden]{display:none}
 .map-left{margin-bottom:26px;font-size:14px;color:var(--ink-soft)}.map-left[hidden]{display:none}.map-left p{margin:0 0 10px}.map-left div{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.map-chip{min-height:44px;padding:0 16px;border:1px dashed var(--btn);border-radius:999px;background:var(--paper);color:var(--ink);font-size:15px;max-width:100%;overflow-wrap:anywhere}
@@ -524,7 +524,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:190;op
       <p class="map-note" id="mapNote" role="status" hidden></p>
       <section class="map-sheet" id="mapSheet" aria-label="这个地方" hidden></section>
       <div class="map-aim" id="mapAim" hidden><span class="map-cross" aria-hidden="true"></span><div class="map-aim-bar"><p id="mapAimText"></p><div><button type="button" class="btn btn-primary btn-sm" id="mapAimSave">放在这里</button><button type="button" class="btn btn-ghost btn-sm" id="mapAimCancel">取消</button><button type="button" class="text-action" id="mapAimRemove">不放地图上</button></div></div></div>
-      <form class="map-ask" id="mapAsk" hidden><h3>把去过的地方放上地图</h3><label for="mapArea">你们平时在哪一带？</label><input type="text" id="mapArea" maxlength="80" autocomplete="off" placeholder="例如：学校和城市"><p>写了学校或城市，AI 才看得懂你们的简称。地点名字和这一栏会发给 Google 的 Gemini，免费版可能会拿去改进产品；认出的公开地点再到 OpenStreetMap 的地图里查位置。家和宿舍不会自动找。</p><div><button type="submit" class="btn btn-primary btn-sm">开始找</button><button type="button" class="btn btn-ghost btn-sm" id="mapAskCancel">先不用</button></div></form>
+      <form class="map-ask" id="mapAsk" hidden><h3>把去过的地方放上地图</h3><label for="mapArea">你们平时在哪一带？</label><input type="text" id="mapArea" maxlength="80" autocomplete="off" placeholder="例如：学校和城市"><label for="mapTravel">平时怎么出门？（可以不填）</label><input type="text" id="mapTravel" maxlength="160" autocomplete="off" placeholder="例如：几号巴士，到哪个地铁站"><p>写了学校或城市，AI 才看得懂你们的简称；写了怎么出门，它会先找那条路线附近的。地点名字和这两栏会发给 Google 的 Gemini，免费版可能会拿去改进产品；认出的公开地点再到 OpenStreetMap 的地图里查位置。家和宿舍不会自动找。</p><div><button type="submit" class="btn btn-primary btn-sm">开始找</button><button type="button" class="btn btn-ghost btn-sm" id="mapAskCancel">先不用</button></div></form>
     </div>
     <div class="map-left" id="mapLeft" hidden></div>
     <div class="place-hints" id="placeHintsBox" hidden></div>
@@ -1517,8 +1517,8 @@ function placePhotos(g){
 async function findSpots(again){
   if(mapSearching)return;
   if(!backend.ready||!sbClient){mapMessage='登录后，AI 才能帮忙找位置。';renderPlaces();return;}
-  /* Asking again covers misses and rough guesses; the old answer stays until a new one arrives. */
-  function open(key){var s=ownValue(placeBook().spots,key);return !s||!!again&&s.by!=='hand'&&!!(s.none||s.rough);}
+  /* Asking again covers misses and rough guesses, or every AI answer ('all') once the hints changed; the old answer stays until a new one arrives. */
+  function open(key){var s=ownValue(placeBook().spots,key);return !s||!!again&&s.by!=='hand'&&!!(again==='all'||s.none||s.rough);}
   var todo=placeGroups().filter(function(g){return open(g.key);}).map(function(g){return {key:g.key,ask:g.spellings.reduce(function(text,s){return s===g.name||(text+' / '+s).length>60?text:text+' / '+s;},g.name).slice(0,60)};});
   if(!todo.length)return;
   mapSearching=true;mapMessage='';
@@ -1526,7 +1526,7 @@ async function findSpots(again){
     for(var i=0;i<todo.length;i+=12){
       mapMessage='AI 正在找 '+(todo.length-i)+' 个地方…';renderPlaces();
       var part=todo.slice(i,i+12),session=await sbClient.auth.getSession(),token=session.data.session&&session.data.session.access_token;if(!token)throw Error('先重新登录，再找位置。');
-      var response=await fetch(backend.url+'/functions/v1/place-names',{method:'POST',headers:{'Content-Type':'application/json','apikey':backend.key,'Authorization':'Bearer '+token},body:JSON.stringify({locate:part.map(function(p){return p.ask;}),area:String(placeBook().area||'')}),cache:'no-store'});
+      var response=await fetch(backend.url+'/functions/v1/place-names',{method:'POST',headers:{'Content-Type':'application/json','apikey':backend.key,'Authorization':'Bearer '+token},body:JSON.stringify({locate:part.map(function(p){return p.ask;}),area:String(placeBook().area||''),travel:String(placeBook().travel||'')}),cache:'no-store'});
       var data=await response.json().catch(function(){return {};});if(!response.ok||!Array.isArray(data.spots))throw Error(data.error||'AI 助手暂时没有回应。');
       /* The diary may have synced while waiting: read it again, and never replace what someone placed meanwhile. */
       var now=placeBook().spots;
@@ -1660,7 +1660,7 @@ function renderPlaceMap(groups){
   note.hidden=!mapMessage||!!mapAiming;note.textContent=mapMessage;
   left.hidden=!groups.length||card.classList.contains('is-off');
   left.innerHTML=(missing.length&&(placed||book.area!==undefined)&&!mapSearching?'<p>还没放上地图，点一下自己放：</p><div>'+missing.map(function(g){return '<button type="button" class="map-chip" data-map-move="'+esc(g.key)+'">'+esc(g.name)+'</button>';}).join('')+'</div>':'')+
-    '<p class="map-area">'+(book.area?'平时在：'+esc(book.area)+' ':'')+'<button type="button" class="text-action" data-map-area>'+(book.area?'改':'告诉 AI 你们平时在哪一带')+'</button>'+(book.area!==undefined&&!mapSearching&&groups.some(function(g){var s=ownValue(book.spots,g.key);return !s||s.by!=='hand'&&(s.none||s.rough);})?'<button type="button" class="text-action" data-map-again>让 AI 再找一次</button>':'')+'</p>';
+    '<p class="map-area">'+(book.area?'平时在：'+esc(book.area)+' ':'')+(book.travel?'出门：'+esc(book.travel)+' ':'')+'<button type="button" class="text-action" data-map-area>'+(book.area?'改':'告诉 AI 你们平时在哪一带')+'</button>'+(book.area!==undefined&&!mapSearching&&groups.some(function(g){var s=ownValue(book.spots,g.key);return !s||s.by!=='hand'&&(s.none||s.rough);})?'<button type="button" class="text-action" data-map-again>让 AI 再找一次</button>':'')+'</p>';
   if(!placeMap)return;
   var shown=JSON.stringify(groups.map(function(g){var s=placeSpot(g.key);return s?[s.lat,s.lng]:0;}));
   if(shown!==mapSpotsShown){mapSpotsShown=shown;if(!mapTouched&&!mapAiming)fitPlaceMap(false);}
@@ -1668,10 +1668,10 @@ function renderPlaceMap(groups){
   if(!sheet.hidden&&sheet.dataset.keys)openMapSheet(JSON.parse(sheet.dataset.keys));
 }
 function initPlaceMap(){
-  var ask=document.getElementById('mapAsk'),area=document.getElementById('mapArea');
+  var ask=document.getElementById('mapAsk'),area=document.getElementById('mapArea'),travel=document.getElementById('mapTravel');
   ask.addEventListener('submit',function(e){
-    e.preventDefault();var book=placeBook(),next=area.value.trim().slice(0,80);
-    book.area=next;mapAskOpen=false;mapTouched=false;if(save())findSpots(true);
+    e.preventDefault();var book=placeBook(),next=area.value.trim().slice(0,80),way=travel.value.trim().slice(0,160),changed=next!==(book.area||'')||way!==(book.travel||'');
+    book.area=next;book.travel=way;mapAskOpen=false;mapTouched=false;if(save())findSpots(changed?'all':true);
   });
   document.getElementById('mapAskCancel').addEventListener('click',function(){mapAskOpen=false;ask.hidden=true;});
   document.getElementById('mapAll').addEventListener('click',function(){mapTouched=false;closeMapSheet();fitPlaceMap(true);});
@@ -1685,7 +1685,7 @@ function initPlaceMap(){
     else if(b.dataset.mapPhoto)openRecall(b.dataset.mapPhoto,Number(b.dataset.index));
     else if('mapClose' in b.dataset)closeMapSheet();
     else if('mapAgain' in b.dataset)findSpots(true);
-    else if('mapArea' in b.dataset){mapAskOpen=true;area.value=placeBook().area||'';renderPlaceMap();document.getElementById('mapCard').scrollIntoView({block:'center'});area.focus({preventScroll:true});}
+    else if('mapArea' in b.dataset){mapAskOpen=true;area.value=placeBook().area||'';travel.value=placeBook().travel||'';renderPlaceMap();document.getElementById('mapCard').scrollIntoView({block:'center'});area.focus({preventScroll:true});}
   });
 }
 function placeButtons(d,className,groups){
